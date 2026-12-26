@@ -1,0 +1,1034 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>Parallel exam revision</title>
+<meta name="claude:search" content="Study page for a parallel processing final (CS471, lectures 3 to 9) in Egyptian Arabic with English answers. Four tabs: written exam questions with model answers, how to solve each type from zero in simple steps, a self-marking multiple choice quiz, and a short summary of every lecture. Includes a pipeline forwarding stepper and a MESI cache simulator, and a light and dark mode button.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef1f5);--mut:light-dark(#555b66,#a5adba);--line:light-dark(#d9dce2,#2c323c);--soft:light-dark(#f3f4f6,#181d25);--r:light-dark(#e6261f,#ff5a52);--b:light-dark(#0a5cff,#5c94ff);--y:light-dark(#ffb400,#ffc233);--g:light-dark(#00a05a,#25c47c);--okb:light-dark(#dff5ea,#123626);--nob:light-dark(#fde4e2,#43191a);--eb:light-dark(#e0eaff,#172a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Figtree,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin-inline:auto}
+header{padding-block:26px 14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.2;font-weight:800;margin:0 0 6px}
+header p{margin:0 0 16px;color:var(--mut);max-width:62ch}
+#map{display:block;width:100%;direction:ltr}
+#map text{font-family:Figtree,sans-serif;fill:var(--ink)}#map .cc{fill:var(--mut);font-size:13px}#map .nm{font-size:14px;font-weight:700}#map .sg{font-size:11px;font-weight:800}
+#map .sg[fill="var(--bg)"]{fill:var(--bg)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tabs button{border:0;background:none;color:var(--mut);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;min-height:56px;padding:8px 2px;border-bottom:7px solid var(--line);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c)}
+main{padding-block:26px 70px}
+h2{font-size:22px;line-height:1.4;font-weight:800;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px;font-weight:800}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-inline-start:24px}li{margin-bottom:5px}
+.lead{color:var(--mut);max-width:65ch}
+.en{direction:ltr;text-align:left;font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+code{font:.9em/1.5 "IBM Plex Mono",ui-monospace,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;unicode-bidi:isolate}
+pre{direction:ltr;text-align:left;overflow-x:auto;background:var(--soft);padding:14px;border-radius:8px;font:13.5px/1.6 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px}
+.scroll{overflow-x:auto;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}thead th{border-bottom:2px solid var(--ink);font-weight:800}
+.codebox{position:relative}
+button{font-family:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.act,.copy,.tool button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 18px;font-size:15px;font-weight:700}
+.copy{display:block;min-height:44px;margin:0 0 8px}
+button:disabled{cursor:default}.tool button:disabled{opacity:.4}
+article{border-top:7px solid var(--c);padding-block:18px 30px}
+.l3{--c:var(--r)}.l5{--c:var(--b)}.l6{--c:var(--ink)}.l7{--c:var(--g)}.l8{--c:var(--y)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-bottom:4px}.meta b{color:var(--bg);background:var(--ink);padding:0 10px;border-radius:99px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:20px;line-height:1}details[open]>summary::before{content:"−"}
+.ar{background:var(--soft);padding:14px 18px;border-radius:8px;margin-top:14px}.ar h3{margin-top:0}.ar>:last-child{margin-bottom:0}.ar code{background:var(--bg)}
+.orig{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:18px}.orig h3{margin-top:0}
+.pt td.nop{color:var(--mut)}
+.hot{color:var(--r);font-weight:800}
+.pt td,.pt th{padding:6px 5px;text-align:center;font-size:13px;white-space:nowrap}.pt th:first-child{text-align:left}.pt .st{background:var(--nob);font-weight:700}
+td.m,b.m{background:var(--nob)}td.e,b.e{background:var(--eb)}td.s,b.s{background:var(--okb)}td.i,b.i{background:var(--soft)}
+td.m,td.e,td.s,td.i{text-align:center;font-weight:800}td.dim{opacity:.5;font-weight:500}b.m,b.e,b.s,b.i{padding:1px 8px;border-radius:4px}
+.mt th,.mt td{padding:7px 8px;white-space:nowrap;font-size:14px}
+#p-how section{border-top:7px solid var(--g);padding-block:18px 26px}#p-how section:nth-of-type(4n+1){border-color:var(--y)}#p-how section:nth-of-type(4n+3){border-color:var(--r)}#p-how section:nth-of-type(4n+2){border-color:var(--b)}
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;padding-inline-start:44px;position:relative;margin-bottom:12px}.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1}
+.tool{border:2px solid var(--ink);border-radius:12px;padding:16px}
+.btns,.ctl{display:flex;flex-wrap:wrap;gap:8px}.ctl{margin-bottom:12px;gap:8px 20px}.btns+.en{margin-top:14px}
+.tool button[aria-pressed=true],.tool .go{background:var(--ink);color:var(--bg)}
+.reg th,.reg td{font-size:14px;padding:7px 6px}
+.mbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 63px);background:var(--bg);z-index:4;padding-block:10px}.mbar p{margin:0 0 6px;font-weight:700}
+.track{height:7px;background:var(--line);border-radius:9px;overflow:hidden}#bar{height:100%;background:var(--y);width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+#qs{list-style:none;padding:0;margin:0}.mq{border-top:1px solid var(--line);padding-block:20px;margin:0}.linked{border-inline-start:7px solid var(--g);padding-inline-start:14px}.mq small{color:var(--mut);font-size:13px}
+.qt{font-size:17px;font-weight:600}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px;margin-bottom:7px;font-size:16px}.op:not(:disabled):hover{border-color:var(--ink)}.op i{font-style:normal;font-weight:800}.op.ok{background:var(--okb);border-color:var(--g)}.op.no{background:var(--nob);border-color:var(--r)}
+.why{background:var(--soft);padding:10px 14px;border-radius:8px;margin:10px 0 6px}
+.links{display:flex;gap:8px;overflow-x:auto;padding-block:4px 16px}.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px}
+.lec{border-top:7px solid var(--c);padding-block:18px 28px}.lec h2 span{color:var(--mut);font-weight:600}
+.keys td:nth-child(2) code{font-weight:700}
+@media(min-width:860px){.cols{columns:2;column-gap:44px}.cols>*{break-inside:avoid}.cols h3{break-after:avoid;margin-top:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.tabs button{font-size:15px}.keys td{padding-inline-start:6.5em}.keys td::before{width:6em;margin-inline-start:-6.5em}}
+
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:6px}.top h1{margin:0}
+.how{border-color:var(--line);margin-bottom:12px;font-weight:600}
+.ex{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}.ex ul{margin-block:6px}.ex>:last-child{margin-bottom:0}
+.steps li ul{margin:4px 0 6px;padding-inline-start:20px}.steps li ul li{counter-increment:none;padding:0;margin-bottom:3px;list-style:disc}.steps li ul li::before{content:none}
+.pt .cur{background:var(--ink);color:var(--bg);font-weight:800}.pt .nxt{background:var(--soft)}
+.s1{margin-top:14px}
+@media(max-width:600px){.full{display:none}.pt td,.pt th{padding:6px 3px;font-size:12px}}
+</style>
+<script>try{const t=localStorage.getItem('cs471-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div dir="rtl" lang="ar">
+<header class="band"><div class="in"><div class="top"><h1>مراجعة Parallel Processing</h1><button class="act" id="theme" type="button">الوضع الليلي</button></div><p>20 سؤال مقالي و 30 MCQ على أفكار الامتحان، من المحاضرات 3 لـ 9.</p>
+<svg id="map" role="img" aria-label="Pipeline diagram: I1 forwards $4 to I2 in cycle 4 and to I3 in cycle 5" height="220"></svg></div></header>
+<nav class="tabs band"><div class="in" role="tablist">
+<button id="t-essay" role="tab" aria-controls="p-essay" style="--c:var(--r)">المقالي</button><button id="t-how" role="tab" aria-controls="p-how" style="--c:var(--b)">إزاي تحل</button><button id="t-mcq" role="tab" aria-controls="p-mcq" style="--c:var(--y)">MCQ</button><button id="t-sum" role="tab" aria-controls="p-sum" style="--c:var(--g)">الملخص</button></div></nav>
+<main class="band"><div class="in">
+<div id="p-essay" role="tabpanel" aria-labelledby="t-essay"><p class="lead">20 فكرة. رأس السؤال بالإنجليزي زي ما بييجي في الامتحان، وتحته الإجابة. لو السؤال معمول شبه الـ PDF، هتلاقي تحته سؤال الـ PDF الأصلي بإجابته كمان، ما عدا مقارنة Cray لأنها متجمعة من كذا سلايد.</p><nav class="links"><a href="#e1" data-s="e1">1. Forwarding</a><a href="#e2" data-s="e2">2. Stalls</a><a href="#e3" data-s="e3">3. Branch</a><a href="#e4" data-s="e4">4. Speedup</a><a href="#e5" data-s="e5">5. FP add</a><a href="#e6" data-s="e6">6. Rounding</a><a href="#e7" data-s="e7">7. Vector cycles</a><a href="#e8" data-s="e8">8. Matrix</a><a href="#e9" data-s="e9">9. Cray / AVX</a><a href="#e10" data-s="e10">10. Vector / Array</a><a href="#e11" data-s="e11">11. Omega</a><a href="#e12" data-s="e12">12. Hypercube</a><a href="#e13" data-s="e13">13. Mapping</a><a href="#e14" data-s="e14">14. Write policy</a><a href="#e15" data-s="e15">15. MESI</a><a href="#e16" data-s="e16">16. volatile</a><a href="#e17" data-s="e17">17. Race</a><a href="#e18" data-s="e18">18. Server</a><a href="#e19" data-s="e19">19. wait / notify</a><a href="#e20" data-s="e20">20. Deadlock</a></nav><div class="row"><button class="act" id="openall" type="button">افتح كل الإجابات</button></div><article class="l3" id="e1"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 3 · آخر مثال (37–40)</span></div><h2>1. Forwarding: إيه اللي في كل register في CC3 و CC4 و CC5</h2><button class="act how" type="button" data-how="h-fwd">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Assume each register initially contains its number + 100 (so $1 = 101). The 5-stage pipeline has a forwarding unit.</p>
+<pre>I1: add $4, $1, $3
+I2: sub $7, $4, $5
+I3: add $8, $6, $4
+I4: add $9, $4, $4
+I5: sw  $10, 50($4)</pre>
+<ol><li>Which instruction is in each stage in CC3, CC4 and CC5?</li><li>Give ForwardA and ForwardB and the ALU result in each of these cycles.</li><li>What do ID/EX, EX/MEM and MEM/WB hold <b>before</b> and <b>after finishing</b> CC4?</li><li>When does the register file get the new $4? Is there any stall?</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1 and 2.</b></p>
+<div class="scroll"><table><thead><tr><th>Cycle</th><th>IF</th><th>ID</th><th>EX</th><th>MEM</th><th>WB</th><th>FwdA</th><th>FwdB</th><th>ALU</th></tr></thead><tbody>
+<tr><th>CC3</th><td>I3</td><td>I2</td><td>I1</td><td>–</td><td>–</td><td>0</td><td>0</td><td>101 + 103 = 204</td></tr>
+<tr><th>CC4</th><td>I4</td><td>I3</td><td>I2</td><td>I1</td><td>–</td><td class="hot">2</td><td>0</td><td>204 − 105 = 99</td></tr>
+<tr><th>CC5</th><td>I5</td><td>I4</td><td>I3</td><td>I2</td><td>I1</td><td>0</td><td class="hot">1</td><td>106 + 204 = 310</td></tr></tbody></table></div>
+<p><b>3.</b> CC4:</p>
+<div class="scroll"><table><thead><tr><th>Register</th><th>Before finishing CC4</th><th>After finishing CC4</th></tr></thead><tbody>
+<tr><th>ID/EX</th><td>I2: Rs=4, Rt=5, Rd=7, values 104 (old) and 105</td><td>I3: Rs=6, Rt=4, Rd=8, values 106 and 104 (old)</td></tr>
+<tr><th>EX/MEM</th><td>I1: Rd=4, ALU result 204</td><td>I2: Rd=7, ALU result 99</td></tr>
+<tr><th>MEM/WB</th><td>empty</td><td>I1: Rd=4, value 204</td></tr></tbody></table></div>
+<p><b>4.</b> $4 is written in the first half of CC5 (WB stage of I1). I4 reads $4 in the second half of CC5, so it gets 204 normally. There is no stall, because every hazard here is ALU-to-ALU and forwarding solves it. Total = 5 + (5 − 1) = 9 cycles.</p>
+</div><div class="ar"><h3>الشرح</h3><p>قيمة <code dir="ltr">$4</code> الجديدة بتطلع من الـ ALU في آخر CC3، بس مش بتتكتب في الـ register file غير في CC5. عشان كده I2 و I3 قروا القيمة القديمة 104، والـ forwarding هو اللي بيديهم الصح.</p>
+<ul><li>التعليمة اللي ورا I1 على طول بتاخد من <code dir="ltr">EX/MEM</code>، يعني 2.</li><li>اللي بعدها بواحدة بتاخد من <code dir="ltr">MEM/WB</code>، يعني 1.</li><li>اللي بعدهم بتقرا عادي من الـ register file، يعني 0.</li></ul>
+<p><code dir="ltr">$4</code> في I2 هو أول operand (Rs) فاستخدمنا ForwardA. في I3 هو تاني operand (Rt) فاستخدمنا ForwardB.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><pre>sub $2, $1, $3
+and $12, $2, $5
+or  $13, $6, $2
+add $14, $2, $2
+sw  $15, 100($2)</pre>
+<p>Each register initially contains its number plus 100. Show the forwarding in clock cycles 3, 4 and 5. What do the pipeline registers hold before and after finishing cycle 5?</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><div class="scroll"><table><thead><tr><th>Cycle</th><th>In EX</th><th>FwdA</th><th>FwdB</th><th>ALU</th><th>Source of $2</th></tr></thead><tbody>
+<tr><th>CC3</th><td>sub</td><td>0</td><td>0</td><td>101 − 103 = −2</td><td>not needed</td></tr>
+<tr><th>CC4</th><td>and</td><td class="hot">2</td><td>0</td><td>−2 AND 105 = 104</td><td>EX/MEM</td></tr>
+<tr><th>CC5</th><td>or</td><td>0</td><td class="hot">1</td><td>106 OR −2 = −2</td><td>MEM/WB</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Register</th><th>Before finishing CC5</th><th>After finishing CC5</th></tr></thead><tbody>
+<tr><th>IF/ID</th><td>add</td><td>sw</td></tr>
+<tr><th>ID/EX</th><td>or: Rs=6, Rt=2, Rd=13, values 106 and 102 (old)</td><td>add: Rs=2, Rt=2, Rd=14, values −2 and −2</td></tr>
+<tr><th>EX/MEM</th><td>and: Rd=12, result 104</td><td>or: Rd=13, result −2</td></tr>
+<tr><th>MEM/WB</th><td>sub: Rd=2, value −2</td><td>and: Rd=12, value 104</td></tr>
+<tr><th>$2 in register file</th><td>102 at the start of CC5</td><td>−2</td></tr></tbody></table></div>
+<p>add reads $2 in the second half of CC5, after sub writes it in the first half, so it needs no forwarding.</p>
+</div></details></div></article><article class="l3" id="e2"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 3 (21, 42–45) + Lec 4</span></div><h2>2. جدول الـ pipeline مع LW: فين الـ stall؟</h2><button class="act how" type="button" data-how="h-stall">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><pre>LW  $2, 0($1)
+ADD $4, $2, $5
+SUB $6, $4, $2
+OR  $8, $2, $9</pre>
+<ol><li>Draw the pipeline table with forwarding.</li><li>Draw it without forwarding (stalls only).</li><li>Write the condition the hazard detection unit uses.</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1. With forwarding: 1 stall, 9 cycles.</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><th>LW</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td></tr><tr><th>ADD</th><td></td><td>IF</td><td>ID</td><td class=st>stall</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><th>SUB</th><td></td><td></td><td>IF</td><td class=st>stall</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr><tr><th>OR</th><td></td><td></td><td></td><td class=st>stall</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p>ADD takes $2 from MEM/WB in CC5 (ForwardA = 1). SUB takes $4 from EX/MEM in CC6 (ForwardA = 2).</p>
+<p><b>2. Without forwarding: 4 stalls, 12 cycles.</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><th>LW</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>ADD</th><td></td><td>IF</td><td class=st>stall</td><td class=st>stall</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td></tr><tr><th>SUB</th><td></td><td></td><td class=st>stall</td><td class=st>stall</td><td>IF</td><td class=st>stall</td><td class=st>stall</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr><tr><th>OR</th><td></td><td></td><td></td><td></td><td></td><td class=st>stall</td><td class=st>stall</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p><b>3.</b> Condition (checked in the ID stage):</p>
+<pre>if (ID/EX.MemRead = 1 and
+   (ID/EX.RegisterRt = IF/ID.RegisterRs or
+    ID/EX.RegisterRt = IF/ID.RegisterRt))
+then stall the pipeline for 1 cycle</pre>
+</div><div class="ar"><h3>الشرح</h3><p>الـ LW بيجيب الداتا من الميموري في آخر CC4، والـ ADD محتاجها في أول CC4. الـ forwarding ما بيرجعش لورا في الزمن، فلازم stall واحدة وبعدها ناخد من <code dir="ltr">MEM/WB</code>.</p>
+<p>من غير forwarding: التعليمة تعمل ID في نفس الـ cycle اللي قبلها بيعمل فيها WB، لأن الكتابة في النص الأول والقراية في النص التاني.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>Create the 5-stage pipeline table for each sequence: (a) with stalls only, (b) with forwarding.</p>
+<pre>(a) ADD R1,R2,R3      (b) LD  R1,0(R2)
+    SUB R4,R1,R5          SUB R4,R1,R5
+    AND R6,R1,R7          AND R6,R1,R7
+    OR  R8,R1,R9          OR  R8,R1,R9
+    XOR R10,R1,R11</pre>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p><b>(a) Stalls only: 2 stalls, 11 cycles.</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead><tbody><tr><th>ADD</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>SUB</th><td></td><td>IF</td><td class=st>stall</td><td class=st>stall</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td></tr><tr><th>AND</th><td></td><td></td><td class=st>stall</td><td class=st>stall</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><th>OR</th><td></td><td></td><td class=st>stall</td><td class=st>stall</td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr><tr><th>XOR</th><td></td><td></td><td class=st>stall</td><td class=st>stall</td><td></td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p><b>(b) With forwarding: 1 stall, 9 cycles.</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><th>LD</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td></tr><tr><th>SUB</th><td></td><td>IF</td><td>ID</td><td class=st>stall</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><th>AND</th><td></td><td></td><td>IF</td><td class=st>stall</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr><tr><th>OR</th><td></td><td></td><td></td><td class=st>stall</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p>LD has R1 at the end of CC4, but SUB needs it at the beginning of CC4. Forwarding cannot go backward in time, so SUB stalls for one cycle.</p>
+</div></details></div></article><article class="l3" id="e3"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 4 (11–23)</span></div><h2>3. Control hazard: الـ branch اتاخد، ارسم الجدول</h2><button class="act how" type="button" data-how="h-br">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><pre>10:    beq r1, r2, L
+14:    add r3, r0, r3
+18:    sub r5, r4, r6
+25: L: or  r3, r2, r4</pre>
+<ol><li>The branch is taken and the decision is made in EX. Draw the pipeline table.</li><li>Redraw it if the decision is moved to ID. What is the penalty in each case?</li><li>List three solutions for control hazards.</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1. Decision in EX: 2 instructions are flushed (penalty = 2 cycles).</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><th>10: beq</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td></tr><tr><th>14: add</th><td></td><td>IF</td><td>ID</td><td>NOP</td><td>NOP</td><td>NOP</td><td></td><td></td></tr><tr><th>18: sub</th><td></td><td></td><td>IF</td><td>NOP</td><td>NOP</td><td>NOP</td><td>NOP</td><td></td></tr><tr><th>25: or</th><td></td><td></td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p><b>2. Decision in ID: 1 instruction is flushed (penalty = 1 cycle).</b></p>
+<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><th>10: beq</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><th>14: add</th><td></td><td>IF</td><td>ID</td><td>NOP</td><td>NOP</td><td>NOP</td><td></td></tr><tr><th>25: or</th><td></td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p>To do this, the branch target address calculation and the branch condition decision both move to the ID stage.</p>
+<p><b>3.</b></p>
+<ul><li><b>Stall:</b> stop fetching until the result is available. Large performance penalty.</li><li><b>Delayed branch:</b> the instruction after the branch is always executed. The compiler puts a useful instruction or a NOP in the delay slot.</li><li><b>Predict:</b> assume an outcome and continue fetching. The penalty is paid only when the guess is wrong.</li></ul>
+</div><div class="ar"><h3>الشرح</h3><p>طول ما القرار لسه ما اتاخدش، المعالج بيجيب التعليمات اللي بعد الـ branch بالترتيب. لما يطلع إن الـ branch اتاخد، اللي اتجاب ده غلط ويتحول NOP. الـ <code dir="ltr">or</code> بيبدأ IF في الـ cycle اللي بعد القرار على طول.</p>
+<p>القرار في EX (CC3) يبقى الـ <code dir="ltr">or</code> يبدأ CC4. القرار في ID (CC2) يبقى يبدأ CC3.</p>
+</div></details></article><article class="l3" id="e4"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 3 (6–8، 16–17)</span></div><h2>4. مسألة Speedup بتاعة قبل الميد</h2><button class="act how" type="button" data-how="h-speed">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>An unpipelined processor has a 2 ns clock cycle. ALU operations (50%) and branches (20%) take 4 cycles. Memory operations (30%) take 5 cycles. Pipelining adds 0.2 ns of overhead.</p>
+<ol><li>Find the speedup from pipelining.</li><li>If there are 0.5 stalls per instruction, find the speedup (same clock, ignore the overhead).</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b> Average CPI (unpipelined) = (0.5 + 0.2) × 4 + 0.3 × 5 = 4.3</p>
+<p>Average time unpipelined = 2 × 4.3 = 8.6 ns</p>
+<p>Average time pipelined = (CPI × clock) + overhead = 1 × 2 + 0.2 = 2.2 ns</p>
+<p><b>Speedup = 8.6 / 2.2 ≈ 3.9 times</b></p>
+<p><b>2.</b> CPI pipelined = 1 + stalls per instruction = 1 + 0.5 = 1.5</p>
+<p><b>Speedup = 4.3 / 1.5 ≈ 2.87 times</b></p>
+</div><div class="ar"><h3>الشرح</h3><p>اضرب كل نسبة في عدد الـ cycles بتاعها واجمع، يطلعلك الـ CPI. اضربه في الـ clock يطلع الزمن من غير pipeline. الـ CPI المثالي في الـ pipeline دايمًا 1، ولو فيه stalls بتتجمع عليه.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>Consider an unpipelined processor: 1 ns clock cycle; 4 cycles for ALU and branches; 5 cycles for memory operations; relative frequencies 40%, 20%, 40%; 0.2 ns pipeline overhead. How much speedup by pipeline?</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p>Average time unpipelined = 1 × [(0.4 + 0.2) × 4 + 0.4 × 5] = 4.4 ns</p>
+<p>Average time pipelined = 1 × 1 + 0.2 = 1.2 ns</p>
+<p><b>Speedup = 4.4 / 1.2 = 3.7 times</b></p>
+</div></details></div></article><article class="l5" id="e5"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 5 (5، 9، 15–18)</span></div><h2>5. Floating-point addition خطوة بخطوة</h2><button class="act how" type="button" data-how="h-fp">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Given A = 1.010 × 2^5 and B = 1.110 × 2^3 (binary mantissas).</p>
+<ol><li>Show the steps of adding A and B in an arithmetic pipeline.</li><li>Normalize 10.1010 × 2^8.</li><li>Two independent additions enter a 4-stage FP adder. Show what each one does in every cycle.</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b></p>
+<ul><li><b>Align exponents:</b> difference = 5 − 3 = 2. Shift B right by 2 bits: B = 0.0111 × 2^5.</li><li><b>Add mantissas:</b> 1.0100 + 0.0111 = 1.1011.</li><li><b>Normalize:</b> 1.1011 already has one 1 before the point, so there is no change.</li><li><b>Round:</b> 1.1011 fits in 4 fraction bits, so nothing is lost.</li><li><b>Result = 1.1011 × 2^5.</b> Check: 40 + 14 = 54.</li></ul>
+<p><b>2.</b> The mantissa is too large. Shift right by 1 and add 1 to the exponent: <b>1.01010 × 2^9</b>.</p>
+<p><b>3.</b></p>
+<div class="scroll"><table><thead><tr><th>Cycle</th><th>Addition 1</th><th>Addition 2</th></tr></thead><tbody>
+<tr><th>1</th><td>Align</td><td></td></tr><tr><th>2</th><td>Mantissa add</td><td>Align</td></tr><tr><th>3</th><td>Normalize</td><td>Mantissa add</td></tr><tr><th>4</th><td>Round</td><td>Normalize</td></tr><tr><th>5</th><td></td><td>Round</td></tr></tbody></table></div>
+<p>Total = k + (n − 1) = 4 + 1 = 5 cycles.</p>
+</div><div class="ar"><h3>الشرح</h3><p>دايمًا الأس <b>الصغير</b> هو اللي بيكبر، والـ mantissa بتاعته بتتحرك يمين بعدد الفرق. لو الناتج طلع <code dir="ltr">10.xxx</code> حرك يمين وزود الأس. لو طلع <code dir="ltr">0.0xxx</code> حرك شمال وقلل الأس.</p>
+</div></details></article><article class="l5" id="e6"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 5 (21–33)</span></div><h2>6. كمل جدول الـ Rounding (GRS)</h2><button class="act how" type="button" data-how="h-fp">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>The stored mantissa has 4 fraction bits. Complete the table using round to nearest even.</p>
+<div class="scroll"><table><thead><tr><th>Mantissa + GRS</th><th>Halfway?</th><th>LSB</th><th>Action</th><th>Final</th></tr></thead><tbody>
+<tr><td>1.0110 100</td><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><td>1.0101 100</td><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><td>1.0110 011</td><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><td>1.0110 111</td><td>?</td><td>?</td><td>?</td><td>?</td></tr></tbody></table></div>
+<p>Then round +1.0001111 × 2^5 and −1.0001111 × 2^5 down (toward −∞) and up (toward +∞).</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="scroll"><table><thead><tr><th>Mantissa + GRS</th><th>Halfway?</th><th>LSB</th><th>Action</th><th>Final</th></tr></thead><tbody>
+<tr><td>1.0110 100</td><td>Yes</td><td>0 (even)</td><td>Keep</td><td><b>1.0110</b></td></tr><tr><td>1.0101 100</td><td>Yes</td><td>1 (odd)</td><td>Round up</td><td><b>1.0110</b></td></tr><tr><td>1.0110 011</td><td>No, less</td><td>–</td><td>Round down</td><td><b>1.0110</b></td></tr><tr><td>1.0110 111</td><td>No, more</td><td>–</td><td>Round up</td><td><b>1.0111</b></td></tr></tbody></table></div>
+<p>Directed rounding (GRS = 111):</p>
+<div class="scroll"><table><thead><tr><th>Number</th><th>Down (−∞)</th><th>Up (+∞)</th></tr></thead><tbody>
+<tr><td>+1.0001111 × 2^5</td><td>Truncate: 1.0001 = +34</td><td>Increment: 1.0010 = +36</td></tr><tr><td>−1.0001111 × 2^5</td><td>Increment: 1.0010 = −36</td><td>Truncate: 1.0001 = −34</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>قارن الـ GRS بـ <code dir="ltr">100</code>: أقل اقطع، أكبر زود 1، بيساوي بص على آخر bit. لو 0 سيبه ولو 1 زود.</p>
+<p>لو الـ bits الزيادة أكتر من 3، الأول G والتاني R، وكل الباقي OR في S. مثال: <code dir="ltr">1.1011 101101</code> يبقى GRS = 101.</p>
+<p>ده كمان جدول ممكن يكون هو "سؤال الجدول" اللي مش فاكره.</p>
+</div></details></article><article class="l5" id="e7"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 5 (72–78)</span></div><h2>7. مسألة Vector و Array: كام cycle؟</h2><button class="act how" type="button" data-how="h-vec">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Compute <code dir="ltr">D[i] = A[i] × B[i] + C[i]</code> for 256 elements. Pipeline = 5 stages, vector register = 64 elements. Find the number of cycles for:</p>
+<ol><li>Scalar processor without a pipeline</li><li>Scalar processor with a pipeline</li><li>Old vector processor (streaming, no chaining)</li><li>Modern SIMD vector processor (64 elements in one cycle)</li><li>Array processor with 256 PEs, then with 128 PEs</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p>Operations per element = 3 loads + 1 multiply + 1 add + 1 store = <b>6</b>. Scalar instructions = 256 × 6 = <b>1536</b>. Vector batches = 256 / 64 = <b>4</b>.</p>
+<div class="scroll"><table><thead><tr><th>Processor</th><th>Calculation</th><th>Cycles</th></tr></thead><tbody>
+<tr><td>Scalar, no pipeline</td><td>1536 × 5</td><td>7680</td></tr>
+<tr><td>Scalar, pipelined</td><td>k + (n − 1) = 5 + 1535</td><td>1540</td></tr>
+<tr><td>Old vector</td><td>4 batches × 6 = 24 instructions; each 5 + (64 − 1) = 68; 24 × 68</td><td>1632</td></tr>
+<tr><td>SIMD vector</td><td>4 batches × 6 × 1</td><td>24</td></tr>
+<tr><td>Array, 256 PEs</td><td>all elements together: 6 × 1</td><td>6</td></tr>
+<tr><td>Array, 128 PEs</td><td>2 batches × 6</td><td>12</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>أول حاجة عد العمليات لكل عنصر من المعادلة نفسها. مثال السلايد كان جمع بس (4 عمليات)، وهنا فيه ضرب و load زيادة فبقوا 6. دي أول حتة ممكن تتغير في الامتحان.</p>
+<p>الـ vector القديم طلع أبطأ شوية من الـ pipelined scalar، وده طبيعي: كل vector instruction بتدفع الـ 5 cycles بتوع البداية من الأول. نفس اللي حصل في السلايد (544 مقابل 516).</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>C[i] = A[i] + B[i] for 128 elements. Pipeline = 5 stages. Vector registers hold 64 elements. The array processor has 128 PEs. Find the cycles for each processor type.</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p>Each element needs 2 loads + 1 add + 1 store = 4 instructions. Total = 128 × 4 = 512.</p>
+<ul><li>Scalar without pipeline: 512 × 5 = <b>2560</b></li><li>Scalar with pipeline: 5 + (512 − 1) = <b>516</b></li><li>Old vector: 2 chunks × 4 = 8 instructions, each 5 + 63 = 68, total 8 × 68 = <b>544</b></li><li>SIMD vector: 2 batches × 4 = <b>8</b></li><li>Array processor: <b>4</b></li></ul>
+</div></details></div></article><article class="l5" id="e8"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 5 (36–42)</span></div><h2>8. ضرب matrices بالـ vector instructions</h2><button class="act how" type="button" data-how="h-mat">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>A = [1 2 3; 4 5 6; 7 8 9] and B = [9 8 7; 6 5 4; 3 2 1].</p>
+<ol><li>Show how a vector processor calculates C11 of C = A × B. Write the vector instructions.</li><li>Find the first row of C.</li><li>How many multiplications and additions does a scalar processor need for all of C?</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b> C11 is the dot product of row 1 of A and column 1 of B.</p>
+<pre>VLOAD VA, A_row1     ; VA = [1, 2, 3]
+VLOAD VB, B_col1     ; VB = [9, 6, 3]
+VMUL  V1, VA, VB     ; V1 = [9, 12, 9]
+VSUM  V1, C11        ; C11 = 9 + 12 + 9 = 30</pre>
+<p><b>2.</b></p>
+<ul><li>C11 = 1×9 + 2×6 + 3×3 = <b>30</b></li><li>C12 = 1×8 + 2×5 + 3×2 = <b>24</b></li><li>C13 = 1×7 + 2×4 + 3×1 = <b>18</b></li></ul>
+<p>The full result is C = [30 24 18; 84 69 54; 138 114 90].</p>
+<p><b>3.</b> There are 9 dot products. Each one needs 3 multiplications and 2 additions, so the total is <b>27 multiplications and 18 additions</b>.</p>
+</div><div class="ar"><h3>الشرح</h3><p>كل عنصر في الناتج = صف من A في عمود من B. الـ 4 تعليمات ثابتين: load صف، load عمود، ضرب، جمع. وبتكررهم 9 مرات.</p>
+<p>الصف بيتقرا consecutive، والعمود محتاج strided access.</p>
+</div></details></article><article class="l5" id="e9"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 5 (50، 55، 63–66)</span></div><h2>9. Compare Cray-1 and AVX-512</h2><button class="act how" type="button" data-how="h-cmp">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Compare Cray-1 and AVX-512 in terms of: memory width (words/cycle), vector, and use cases.</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="scroll"><table class="stack"><thead><tr><th>Point</th><th>Cray-1 (1976)</th><th>Intel AVX-512 (modern)</th></tr></thead><tbody>
+<tr><td>Memory width</td><td>1 word (64-bit) per cycle, using interleaved memory banks to avoid stalls</td><td>64 bytes per cycle = 16 × 32-bit words (or 8 × 64-bit words)</td></tr>
+<tr><td>Vector</td><td>Long vector registers: 64 elements of 64 bits</td><td>Fixed 512-bit registers: 16 × 32-bit or 8 × 64-bit elements</td></tr>
+<tr><td>How it executes</td><td>Deep pipeline. Elements stream one per cycle. Each vector instruction pays its own startup cost</td><td>SIMD lanes. All elements of the register are processed in parallel</td></tr>
+<tr><td>Use cases</td><td>Scientific supercomputing: weather modeling, physics simulation</td><td>General CPUs: AI and machine learning, graphics and media, scientific computing</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>احفظها كده: Cray-1 = كلمة واحدة في الـ cycle و vector طويل بيعدي عنصر عنصر. AVX-512 = 16 كلمة في الـ cycle والعناصر بتتنفذ مع بعض.</p>
+<p>الـ word في Cray هي 64-bit وفي جدول AVX-512 هي 32-bit، فاكتب الحجم جنب الرقم. سطر الـ use cases مش مكتوب صريح في السلايدز لكل جهاز، فده من معلومات عامة وسلايد 43.</p>
+</div></details></article><article class="l5" id="e10"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 5 (71)</span></div><h2>10. جدول Vector Processor vs Array Processor</h2><button class="act how" type="button" data-how="h-cmp">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Compare the vector processor and the array processor.</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Vector processor</th><th>Array processor</th></tr></thead><tbody>
+<tr><td>Parallelism</td><td>Pipelining: a few deep pipelines, elements enter one after another</td><td>Spatial: many identical PEs, each works on one element at the same time</td></tr>
+<tr><td>Control unit</td><td>Fetches and decodes for the vector functional units</td><td>Broadcasts the same instruction to all PEs</td></tr>
+<tr><td>Memory</td><td>Single high-bandwidth memory feeding vector registers</td><td>Distributed: each PE often has local memory</td></tr>
+<tr><td>Instruction overhead</td><td>Very low</td><td>Low, but data distribution adds overhead</td></tr>
+<tr><td>Flexibility</td><td>More flexible (scalar, vector and mixed code)</td><td>Less flexible; "if" branches hurt performance</td></tr>
+<tr><td>Programming</td><td>Compiler often vectorizes loops automatically</td><td>Explicit parallel models such as CUDA</td></tr>
+<tr><td>Example</td><td>CPU with AVX-512 or ARM SVE</td><td>GPU (NVIDIA, AMD)</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>الفرق كله في جملة: الـ vector بيوازي في <b>الزمن</b> (طابور داخل pipeline واحد)، والـ array بيوازي في <b>المكان</b> (عمال كتير كل واحد معاه عنصر).</p>
+<p>إنت قلت إن فيه سؤال جدول مش فاكر كان على إيه. ده أقرب جدول مقارنة في السلايدز، بس ده تخمين مني.</p>
+</div></details></article><article class="l6" id="e11"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 6 (10–32)</span></div><h2>11. الـ interconnection والـ omega routing</h2><button class="act how" type="button" data-how="h-hyper">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><ol><li>In a multistage switching network with 2 × 2 switches, find the path from P1 to memory 101.</li><li>While P1 is connected to 101, can P2 be connected to 110 in the tree network?</li><li>Compare the common bus, multiport memory and crossbar switch.</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b> Use the bits of the destination from left to right: level 1 → output <b>1</b> (lower), level 2 → output <b>0</b> (upper), level 3 → output <b>1</b> (lower).</p>
+<p><b>2.</b> No. Both destinations start with 1, so both need output 1 of the first-level switch. One request is blocked. P2 can only use 000 to 011 at that time.</p>
+<p><b>3.</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Structure</th><th>Paths</th><th>Advantage</th><th>Disadvantage</th></tr></thead><tbody>
+<tr><td>Common bus</td><td>One shared path</td><td>Simple and economical</td><td>Only one transfer at a time</td></tr>
+<tr><td>Multiport memory</td><td>Separate bus from each CPU to each module</td><td>High transfer rate</td><td>Expensive control logic, many cables; for few processors</td></tr>
+<tr><td>Crossbar switch</td><td>A switch at every CPU and memory crossing</td><td>Separate path for each module</td><td>Hardware becomes large and complex</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>رقم المكان اللي رايحله هو نفسه خريطة الطريق: كل bit بيحدد مخرج switch واحد. ولو اتنين محتاجين نفس المخرج، واحد يعدي والتاني يتمنع.</p>
+</div></details></article><article class="l6" id="e12"><div class="meta"><span>سؤال شبه الـ PDF</span><span>Lec 6 (36–38)</span></div><h2>12. Hypercube routing</h2><button class="act how" type="button" data-how="h-hyper">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>In a 4-dimensional hypercube, find the route from node 5 to node 12 and the number of links.</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p>S = 0101, D = 1100. R = S XOR D = <b>1001</b>, so the message crosses dimensions 3 and 0.</p>
+<p>Route: 5 (0101) → 13 (1101) → 12 (1100). <b>Number of links = 2.</b></p>
+</div><div class="ar"><h3>الشرح</h3><p>اعمل XOR. كل 1 في الناتج معناه خطوة، وفي كل خطوة اقلب bit واحد بس. لو بدأت بـ dimension 0 الأول هتعدي على 4 (0100)، وده برضه صح.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>In a six-dimensional hypercube, S = 10 (001010) and D = 39 (100111). Find the route using dimensions 5, 3, 2 and 0.</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p>R = 001010 XOR 100111 = <b>101101</b>, so the dimensions are 0, 2, 3 and 5.</p>
+<p>10 (001010) → 42 (101010) → 34 (100010) → 38 (100110) → 39 (100111). <b>4 links.</b></p>
+</div></details></div></article><article class="l7" id="e13"><div class="meta"><span>سؤال شبه الـ PDF</span><span>Lec 7 (10–15)</span></div><h2>13. Cache mapping: كام hit وكام miss؟</h2><button class="act how" type="button" data-how="h-map">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>A cache has 8 lines and is empty. Memory blocks are accessed in this order: 0, 8, 0, 6, 8. Find the hits and misses for:</p>
+<ol><li>Direct-mapped cache</li><li>2-way set-associative cache with LRU</li><li>Fully associative cache with LRU</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1. Direct-mapped:</b> line = block MOD 8.</p>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Line</th><th>Result</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Miss</td></tr><tr><td>8</td><td>0</td><td>Miss, evicts 0</td></tr><tr><td>0</td><td>0</td><td>Miss, evicts 8</td></tr><tr><td>6</td><td>6</td><td>Miss</td></tr><tr><td>8</td><td>0</td><td>Miss, evicts 0</td></tr></tbody></table></div>
+<p><b>0 hits, 5 misses.</b></p>
+<p><b>2. 2-way set-associative:</b> 8 lines / 2 = 4 sets, set = block MOD 4.</p>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Set</th><th>Result</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Miss</td></tr><tr><td>8</td><td>0</td><td>Miss</td></tr><tr><td>0</td><td>0</td><td class="hot">Hit</td></tr><tr><td>6</td><td>2</td><td>Miss</td></tr><tr><td>8</td><td>0</td><td class="hot">Hit</td></tr></tbody></table></div>
+<p><b>2 hits, 3 misses.</b></p>
+<p><b>3. Fully associative:</b> any block can go in any line. Blocks 0, 8 and 6 miss once each, then 0 and 8 hit. <b>2 hits, 3 misses.</b></p>
+</div><div class="ar"><h3>الشرح</h3><p>في الـ direct، الـ 0 والـ 8 بيتخانقوا على نفس الـ line فبيطردوا بعض. في الـ 2-way الـ set فيه مكانين فالاتنين يعيشوا مع بعض.</p>
+<p>أول مرة تشوف أي block والـ cache فاضي هي دايمًا miss، في كل الأنواع.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>A CPU wants data from memory address 0x12345678. The cache has 1024 lines. Which line or lines are checked in direct-mapped, 2-way set-associative and fully associative mapping?</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><ul><li><b>Direct-mapped:</b> one line, 0x12345678 MOD 1024 = line 632.</li><li><b>2-way:</b> 512 sets, 0x12345678 MOD 512 = set 120, so 2 lines are checked.</li><li><b>Fully associative:</b> all 1024 lines are checked in parallel.</li></ul>
+<p>Then compare the tag and check the valid bit. If they match it is a hit. If not, it is a miss and the whole 64-byte line is fetched from main memory.</p>
+</div></details></div></article><article class="l7" id="e14"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 7 (16–31)</span></div><h2>14. Write-through ضد Write-back ومشكلة الـ coherence</h2><button class="act how" type="button" data-how="h-map">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>X = 52 is stored in main memory and in the private caches of P1, P2 and P3. P1 stores X = 120.</p>
+<ol><li>Show the values in each cache and in memory using write-through and write-back.</li><li>Which copies are inconsistent in each case?</li><li>How does a snoopy cache controller solve this problem?</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b></p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>P1</th><th>P2</th><th>P3</th><th>Memory</th></tr></thead><tbody>
+<tr><th>Write-through</th><td>120</td><td class="hot">52</td><td class="hot">52</td><td>120</td></tr><tr><th>Write-back</th><td>120</td><td class="hot">52</td><td class="hot">52</td><td class="hot">52</td></tr></tbody></table></div>
+<p><b>2.</b> Write-through: the caches of P2 and P3. Write-back: the caches of P2 and P3 and main memory. Memory is updated later, when the modified line is copied back.</p>
+<p><b>3.</b> Every cache controller monitors all transactions on the bus. When P1 writes X, the other controllers detect the address and either invalidate or update their own copies. This is a hardware solution, so it is fast and transparent to programs.</p>
+</div><div class="ar"><h3>الشرح</h3><p>الحاجة الوحيدة اللي بتختلف هي الميموري: write-through بتتحدث فورًا، و write-back لأ. لكن P2 و P3 عندهم القيمة القديمة في الحالتين، وعشان كده محتاجين snoopy أو MESI.</p>
+</div></details></article><article class="l7" id="e15"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 7 (49–50)</span></div><h2>15. MESI بـ 3 variables</h2><button class="act how" type="button" data-how="h-mesi">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>A bus-based system has 2 CPUs, MESI protocol and write-back caches. Both CPUs access the shared variables A, B and C, each in a different line. All lines start Invalid. Show the state after each instruction.</p>
+<pre>1. P0 read A     4. P0 read B     7. P1 write C
+2. P1 read A     5. P0 write A    8. P0 write C
+3. P1 write B    6. P1 read C     9. P0 read C</pre>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="scroll"><table class="mt en"><thead><tr><th>Instruction</th><th>P0-A</th><th>P1-A</th><th>P0-B</th><th>P1-B</th><th>P0-C</th><th>P1-C</th><th>Event</th></tr></thead><tbody><tr><th>Initial</th><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="i">I</td><td></td></tr><tr><th>1. P0 read A</th><td class="e">E</td><td class="i">I</td><td class="i dim">I</td><td class="i dim">I</td><td class="i dim">I</td><td class="i dim">I</td><td>Read miss</td></tr><tr><th>2. P1 read A</th><td class="s">S</td><td class="s">S</td><td class="i dim">I</td><td class="i dim">I</td><td class="i dim">I</td><td class="i dim">I</td><td>Read miss</td></tr><tr><th>3. P1 write B</th><td class="s dim">S</td><td class="s dim">S</td><td class="i">I</td><td class="m">M</td><td class="i dim">I</td><td class="i dim">I</td><td>Write miss</td></tr><tr><th>4. P0 read B</th><td class="s dim">S</td><td class="s dim">S</td><td class="s">S</td><td class="s">S</td><td class="i dim">I</td><td class="i dim">I</td><td>Read miss, P1 writes back</td></tr><tr><th>5. P0 write A</th><td class="m">M</td><td class="i">I</td><td class="s dim">S</td><td class="s dim">S</td><td class="i dim">I</td><td class="i dim">I</td><td>Write hit, invalidate P1</td></tr><tr><th>6. P1 read C</th><td class="m dim">M</td><td class="i dim">I</td><td class="s dim">S</td><td class="s dim">S</td><td class="i">I</td><td class="e">E</td><td>Read miss</td></tr><tr><th>7. P1 write C</th><td class="m dim">M</td><td class="i dim">I</td><td class="s dim">S</td><td class="s dim">S</td><td class="i">I</td><td class="m">M</td><td>Write hit</td></tr><tr><th>8. P0 write C</th><td class="m dim">M</td><td class="i dim">I</td><td class="s dim">S</td><td class="s dim">S</td><td class="m">M</td><td class="i">I</td><td>Write miss, P1 writes back</td></tr><tr><th>9. P0 read C</th><td class="m dim">M</td><td class="i dim">I</td><td class="s dim">S</td><td class="s dim">S</td><td class="m">M</td><td class="i">I</td><td>Read hit</td></tr></tbody></table></div>
+</div><div class="ar"><h3>الشرح</h3><p>كل instruction بتأثر على <b>عمودين بس</b>: المتغير اللي اتذكر فيها. باقي الأعمدة انسخها زي ما هي. كده الـ 3 variables أسهل ما شكلها يخوف، كأنهم 3 مسائل صغيرة.</p>
+<ul><li>خطوة 4: P1 كان M، فبيكتب القيمة في الميموري الأول وبعدين الاتنين S.</li><li>خطوة 7: E لـ M من غير أي كلام على الـ bus، لأن مفيش حد تاني عنده نسخة.</li><li>خطوة 9: read hit و P0 عنده M، فمفيش أي تغيير.</li></ul>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p><b>Example 1.</b> A four-processor shared-memory system uses MESI. Show the state of X in each cache after each reference.</p>
+<p>P0 reads X, P1 reads X, P2 reads X, P3 writes X, P0 reads X.</p>
+<p><b>Example 2.</b> Two CPUs share B and C: P0 read B, P1 read C, P0 read C, P1 write C, P0 write B.</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p><b>Example 1:</b></p>
+<div class="scroll"><table class="mt en"><thead><tr><th>Instruction</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th></tr></thead><tbody><tr><th>Initial</th><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="i">I</td></tr><tr><th>P0 reads X</th><td class="e">E</td><td class="i">I</td><td class="i">I</td><td class="i">I</td></tr><tr><th>P1 reads X</th><td class="s">S</td><td class="s">S</td><td class="i">I</td><td class="i">I</td></tr><tr><th>P2 reads X</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="i">I</td></tr><tr><th>P3 writes X</th><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="m">M</td></tr><tr><th>P0 reads X</th><td class="s">S</td><td class="i">I</td><td class="i">I</td><td class="s">S</td></tr></tbody></table></div>
+<p><b>Example 2:</b></p>
+<div class="scroll"><table class="mt en"><thead><tr><th>Instruction</th><th>P0-B</th><th>P1-B</th><th>P0-C</th><th>P1-C</th></tr></thead><tbody><tr><th>Initial</th><td class="i">I</td><td class="i">I</td><td class="i">I</td><td class="i">I</td></tr><tr><th>P0 read B</th><td class="e">E</td><td class="i">I</td><td class="i">I</td><td class="i">I</td></tr><tr><th>P1 read C</th><td class="e">E</td><td class="i">I</td><td class="i">I</td><td class="e">E</td></tr><tr><th>P0 read C</th><td class="e">E</td><td class="i">I</td><td class="s">S</td><td class="s">S</td></tr><tr><th>P1 write C</th><td class="e">E</td><td class="i">I</td><td class="i">I</td><td class="m">M</td></tr><tr><th>P0 write B</th><td class="m">M</td><td class="i">I</td><td class="i">I</td><td class="m">M</td></tr></tbody></table></div>
+</div></details></div></article><article class="l8" id="e16"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 8 (21–25، 31–38)</span></div><h2>16. volatile: ليه البرنامج مش بيقف؟</h2><button class="act how" type="button" data-how="h-key">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><pre>public class Main {
+    public static boolean stopcount = false;
+
+    public static void counter() {
+        int x = 0;
+        System.out.println("inside counter");
+        while (!stopcount) {
+            x++;
+        }
+        System.out.println("Count = " + x);
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread thread1 = new Thread(() -&gt; { counter(); });
+        thread1.start();
+        Thread.sleep(100);
+        System.out.println("thread sleeping");
+        stopcount = true;
+    }
+}</pre>
+<ol><li>The program prints "inside counter" and "thread sleeping" but never prints the count. Why?</li><li>Fix the program and write the correct output.</li><li>What does <code>volatile</code> solve, and what does it not solve?</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b> The compiler sees that <code>stopcount</code> never changes inside <code>counter()</code>, so it checks it only once before the loop:</p>
+<pre>if (!stopcount)
+    while (true) x++;</pre>
+<p>The thread enters an infinite loop and never sees the change made by main.</p>
+<p><b>2.</b> Declare the flag as volatile:</p>
+<pre>public static volatile boolean stopcount = false;</pre>
+<p>Output:</p>
+<pre>inside counter
+thread sleeping
+Count = 105820573      (the number changes every run)</pre>
+<p><b>3.</b> It solves the <b>visibility</b> of shared variables between CPU caches and the <b>reordering</b> of instructions. It does <b>not</b> solve race conditions, because it does not give mutual exclusion.</p>
+</div><div class="ar"><h3>الشرح</h3><p>جربت الكود: من غير <code dir="ltr">volatile</code> فضل شغال وما وقفش، وبعد ما ضفتها وقف وطبع العدد.</p>
+<p>العلامة في السؤال: متغير boolean واحد بيغيره thread والتاني بيقراه في loop. ده دايمًا <code dir="ltr">volatile</code>.</p>
+</div></details></article><article class="l8" id="e17"><div class="meta"><b>من كلامك</b><span>السؤال من الـ PDF</span><span>Lec 8 و 9 (17–19، 38–42، 57–69)</span></div><h2>17. Race condition: السبب وتصليحه</h2><button class="act how" type="button" data-how="h-code">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Two threads each execute <code>count++</code> 1,000,000 times on the same object. The output is 1,171,846.</p>
+<ol><li>Why is the output wrong?</li><li>Fix it with <code>synchronized</code>.</li><li>Fix it with an atomic variable.</li><li>Does <code>volatile</code> fix it?</li><li>What changes if <code>count</code> is <code>static</code> and there are two Counter objects?</li></ol>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>1.</b> <code>count++</code> is not atomic. It is read, modify, write. Both threads may read the same old value, so one update is lost. This is a read-modify-write race condition.</p>
+<p><b>2.</b> Only one thread can enter <code>increment()</code> at a time:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>class Counter {
+    private int count = 0;
+
+    public synchronized void increment() {  // one thread at a time
+        count++;
+    }
+
+    public int getCount() {
+        return count;
+    }
+}
+
+class Task implements Runnable {
+    private Counter c;
+
+    public Task(Counter c) {
+        this.c = c;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i &lt; 1000000; i++) {
+            c.increment();
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Counter c = new Counter();              // ONE shared object
+        Thread t1 = new Thread(new Task(c), "T1");
+        Thread t2 = new Thread(new Task(c), "T2");
+        t1.start();
+        t2.start();
+        t1.join();                              // wait before reading
+        t2.join();
+        System.out.println(c.getCount());       // 2000000
+    }
+}</pre></div>
+<p><b>3.</b> Replace the Counter class:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>import java.util.concurrent.atomic.AtomicInteger;
+
+class Counter {
+    private AtomicInteger count = new AtomicInteger(0);
+
+    public void increment() {
+        count.addAndGet(1);     // atomic read-modify-write
+    }
+
+    public int getCount() {
+        return count.get();
+    }
+}</pre></div>
+<p><b>4.</b> No. <code>volatile</code> solves visibility and reordering only. It does not give mutual exclusion.</p>
+<p><b>5.</b> An instance <code>synchronized</code> method locks the object, so two objects have two locks and the static count is still wrong. Use <code>static synchronized</code>, which locks the class:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>class Counter {
+    private static int count = 0;
+
+    // lock is on the CLASS, so all objects share one lock
+    public static synchronized void increment() {
+        count++;
+    }
+
+    public static int getCount() {
+        return count;
+    }
+}</pre></div>
+</div><div class="ar"><h3>الشرح</h3><p>متنساش الـ <code dir="ltr">join()</code> قبل الطباعة، من غيرها الـ main هيطبع قبل ما الـ threads تخلص.</p>
+<p>في السلايدز الكلمة مكتوبة <code dir="ltr">Synchronized</code> بحرف كبير، وفي سلايد 69 مكتوب <code dir="ltr">this.count</code> جوه static method. الاتنين ما بيعملوش compile في الجافا. اكتبها <code dir="ltr">synchronized</code> بحرف صغير، و <code dir="ltr">count++</code> من غير <code dir="ltr">this</code>.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>There is only 1 ticket. Two passengers run this code at the same time, and the output says both tickets are booked and ticketsAvailable = −1. Explain why and fix it.</p>
+<pre>if (ticketsAvailable &gt; 0) {
+    Thread.sleep(900);
+    ticketsAvailable--;
+}</pre>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p><b>Why:</b> this is a check-then-act race condition. Both threads check while ticketsAvailable is 1, so both pass the <code>if</code>. Then both decrement: 1 → 0 → −1.</p>
+<p><b>Fix:</b> put the check and the action in one critical section:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>class TicketBooking implements Runnable {
+    int ticketsAvailable = 1;
+
+    public void run() {
+        synchronized (this) {              // check + act together
+            if (ticketsAvailable &gt; 0) {
+                try {
+                    Thread.sleep(900);     // booking takes time
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                ticketsAvailable--;
+                System.out.println("Ticket BOOKED for : "
+                        + Thread.currentThread().getName());
+            } else {
+                System.out.println("Ticket NOT BOOKED for : "
+                        + Thread.currentThread().getName());
+            }
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        TicketBooking obj = new TicketBooking();   // one shared object
+        Thread thread1 = new Thread(obj, "Passenger1 Thread");
+        Thread thread2 = new Thread(obj, "Passenger2 Thread");
+        thread1.start();
+        thread2.start();
+    }
+}</pre></div>
+<p>Output: one passenger gets "Ticket BOOKED" and the other gets "Ticket NOT BOOKED".</p>
+</div></details></div></article><article class="l8" id="e18"><div class="meta"><b>من كلامك</b><span>سؤال شبه الـ PDF</span><span>Lec 8 و 9 · سؤال الـ 14 درجة</span></div><h2>18. Server scenario: اكتب الكود كامل</h2><button class="act how" type="button" data-how="h-code">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>A ticket server receives requests from many clients. Creating a new thread for every request is not allowed. Only 3 requests may use the database at the same time. The number of tickets is shared and must never be negative. When the server is closed, every thread must see it immediately. Write a Java program for this scenario.</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+
+// 1) Shared resource: ONE object used by all threads
+class TicketServer {
+    private int tickets;                              // shared data
+    private volatile boolean open = true;             // visible to all threads
+    private Semaphore connections = new Semaphore(3); // max 3 at a time
+
+    public TicketServer(int tickets) {
+        this.tickets = tickets;
+    }
+
+    public void handle(String client) {
+        if (!open) {
+            System.out.println(client + " rejected: server closed");
+            return;
+        }
+        try {
+            connections.acquire();          // wait for a free connection
+            try {
+                Thread.sleep(100);          // simulate database work
+                book(client);
+            } finally {
+                connections.release();      // always release
+            }
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Critical section: only one thread at a time
+    private synchronized void book(String client) {
+        if (tickets &gt; 0) {
+            tickets--;
+            System.out.println(client + " BOOKED, left = " + tickets);
+        } else {
+            System.out.println(client + " NOT booked");
+        }
+    }
+
+    public void close() {
+        open = false;
+    }
+}
+
+// 2) The task: what each thread will do
+class ClientRequest implements Runnable {
+    private TicketServer server;
+    private String name;
+
+    public ClientRequest(TicketServer server, String name) {
+        this.server = server;
+        this.name = name;
+    }
+
+    @Override
+    public void run() {
+        server.handle(name);
+    }
+}
+
+// 3) Main: thread pool + submit tasks + wait
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        TicketServer server = new TicketServer(5);
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+
+        for (int i = 1; i &lt;= 8; i++) {
+            pool.execute(new ClientRequest(server, "Client-" + i));
+        }
+
+        pool.shutdown();                            // no new tasks
+        pool.awaitTermination(1, TimeUnit.MINUTES); // wait for all
+        server.close();
+        System.out.println("Finished all requests");
+    }
+}</pre></div>
+<p><b>Why each tool:</b></p>
+<ul><li><b>Thread pool</b>: reuses 4 threads instead of creating one per request.</li><li><b>Semaphore(3)</b>: allows up to 3 threads to use the database together.</li><li><b>synchronized</b>: makes check-then-act on <code>tickets</code> mutually exclusive, so there is no race condition.</li><li><b>volatile</b>: makes the change of <code>open</code> visible to all threads.</li><li><b>Runnable</b>: describes the task that each worker thread runs.</li></ul>
+</div><div class="ar"><h3>الشرح</h3><p>كل جملة في القصة بتترجم لأداة. "Creating a new thread not allowed" يعني thread pool، "only 3 at the same time" يعني <code dir="ltr">Semaphore(3)</code>، "shared and never negative" يعني <code dir="ltr">synchronized</code>، "see it immediately" يعني <code dir="ltr">volatile</code>.</p>
+<p>الـ <code dir="ltr">synchronized</code> لازم يبقى حوالين الـ <code dir="ltr">if</code> والـ <code dir="ltr">tickets--</code> مع بعض. لو حطيته على الـ <code dir="ltr">--</code> بس، اتنين يعدوا من الـ <code dir="ltr">if</code> والتذاكر تبقى -1.</p>
+<p>الكود ده اتجرب وشغال: 5 حجزوا و 3 لأ. ترتيب الأسماء بيتغير كل مرة، وده طبيعي.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>A server receives 10 requests. Each request takes 2 seconds. Use a fixed pool of 5 threads to process them, then print "Finished all threads". Why is a thread pool better than creating a new thread for every request?</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+class WorkerThread implements Runnable {
+    private String message;
+
+    public WorkerThread(String s) {
+        this.message = s;
+    }
+
+    public void run() {
+        System.out.println(Thread.currentThread().getName()
+                + " (Start) message = " + message);
+        try {
+            Thread.sleep(2000);                 // process the request
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println(Thread.currentThread().getName() + " (End)");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(5);
+        for (int i = 0; i &lt; 10; i++) {
+            executor.execute(new WorkerThread("" + i));
+        }
+        executor.shutdown();
+        while (!executor.isTerminated()) { }
+        System.out.println("Finished all threads");
+    }
+}</pre></div>
+<p><b>Why a thread pool:</b> creating and destroying a thread for every request takes more time and resources than the request itself, and too many threads can make the system run out of memory. A pool reuses existing threads and limits their number, so the response is faster.</p>
+<p>First 5 requests start together. The other 5 wait in the queue until a thread is free.</p>
+</div></details></div></article><article class="l8" id="e19"><div class="meta"><span>سؤال شبه الـ PDF</span><span>Lec 8 و 9 (53–54، 73–82)</span></div><h2>19. wait و notifyAll: الـ threads يستنوا بعض</h2><button class="act how" type="button" data-how="h-key">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>A chef puts one dish at a time on a counter and a waiter takes it. The chef must not put a new dish until the last one is taken, and the waiter must wait if the counter is empty. Write the code using a monitor.</p>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>class Kitchen {
+    private String dish;
+    private boolean empty = true;
+
+    public synchronized String take() {          // Waiter
+        while (empty) {
+            try {
+                wait();                          // release lock and sleep
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        empty = true;
+        notifyAll();                             // wake up the Chef
+        return dish;
+    }
+
+    public synchronized void put(String d) {     // Chef
+        while (!empty) {
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        dish = d;
+        empty = false;
+        notifyAll();                             // wake up the Waiter
+    }
+}
+
+class Chef implements Runnable {
+    private Kitchen k;
+    public Chef(Kitchen k) { this.k = k; }
+
+    public void run() {
+        String[] dishes = {"Pizza", "Pasta", "Salad", "Finished!"};
+        for (int i = 0; i &lt; dishes.length; i++) {
+            k.put(dishes[i]);
+        }
+    }
+}
+
+class Waiter implements Runnable {
+    private Kitchen k;
+    public Waiter(Kitchen k) { this.k = k; }
+
+    public void run() {
+        String d = k.take();
+        while (!d.equals("Finished!")) {
+            System.out.println("Served: " + d);
+            d = k.take();
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Kitchen k = new Kitchen();               // ONE shared monitor
+        new Thread(new Chef(k)).start();
+        new Thread(new Waiter(k)).start();
+    }
+}</pre></div>
+<p><b>Why not <code>while(empty);</code> ?</b> The waiter would keep the lock while looping, so the chef could never enter <code>put()</code>. Both threads would be stuck forever. <code>wait()</code> releases the lock, so the chef can continue.</p>
+</div><div class="ar"><h3>الشرح</h3><p>ده نفس مثال Reader/Writer في المحاضرة بقصة تانية. شكل كل method ثابت: <code dir="ltr">while</code> الشرط مش مناسب اعمل <code dir="ltr">wait()</code>، نفذ الشغل، غير الـ flag، <code dir="ltr">notifyAll()</code>.</p>
+<p>استخدم <code dir="ltr">while</code> مش <code dir="ltr">if</code>، لأن الـ thread لما يصحى لازم يتأكد من الشرط تاني.</p>
+</div></details><div class="orig"><h3>نفس الفكرة من الـ PDF</h3><div class="en"><p>A Writer thread writes messages and a Reader thread reads them using one shared Message object. With <code>while(empty);</code> the program may loop forever. Explain the problem and rewrite the Message class.</p>
+</div><details><summary>إجابة سؤال الـ PDF</summary><div class="en"><p><b>Problem:</b> the Reader enters <code>read()</code> first and takes the lock of the message object. It loops forever because <code>empty</code> is true. The Writer cannot enter <code>write()</code> because the Reader holds the lock. This is a deadlock.</p>
+<p><b>Solution:</b> use <code>wait()</code> to release the lock, and <code>notifyAll()</code> to wake up the other thread:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>class Message {
+    String message;
+    boolean empty = true;
+
+    public synchronized String read() {
+        while (empty) {
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        empty = true;
+        notifyAll();
+        return message;
+    }
+
+    public synchronized void write(String message) {
+        while (!empty) {
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        this.message = message;
+        empty = false;
+        notifyAll();
+    }
+}</pre></div>
+</div></details></div></article><article class="l8" id="e20"><div class="meta"><span>السؤال من الـ PDF</span><span>Lec 8 و 9 (83–90)</span></div><h2>20. Deadlock: اكتشفه وصلحه</h2><button class="act how" type="button" data-how="h-key">مش عارف أبدأ؟ شوف الخطوات</button><div class="en"><p>Thread one runs operation1 and thread two runs operation2. What problem can happen, and how do you fix it?</p>
+<pre>public void operation1() {        public void operation2() {
+    first.lock();                     second.lock();
+    second.lock();                    first.lock();
+    // work                           // work
+    second.unlock();                  first.unlock();
+    first.unlock();                   second.unlock();
+}                                 }</pre>
+</div><details><summary>الإجابة والشرح</summary><div class="en"><p><b>Problem: deadlock.</b> Thread one holds <code>first</code> and waits for <code>second</code>. Thread two holds <code>second</code> and waits for <code>first</code>. Both wait forever because they take the locks in opposite order.</p>
+<p><b>Fix:</b></p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>// Fix: both threads take the locks in the SAME order
+public void operation2() {
+    first.lock();
+    second.lock();
+    try {
+        // work
+    } finally {
+        second.unlock();
+        first.unlock();
+    }
+}</pre></div>
+</div><div class="ar"><h3>الشرح</h3><p>أول ما تلاقي 2 locks، بص على ترتيبهم في كل thread. لو معكوس يبقى deadlock ممكن يحصل. الحل إن الاتنين ياخدوهم بنفس الترتيب.</p>
+</div></details></article></div>
+<div id="p-how" role="tabpanel" aria-labelledby="t-how" hidden><p class="lead">كل نوع سؤال من الصفر: السؤال عاوز إيه، وتعمل إيه بالترتيب، ومثال صغير محلول. افتح النوع اللي واقف معاك.</p><nav class="links"><a href="#h-fwd" data-s="h-fwd">Registers و CC</a><a href="#h-stall" data-s="h-stall">Stalls</a><a href="#h-br" data-s="h-br">Branch</a><a href="#h-speed" data-s="h-speed">Speedup</a><a href="#h-vec" data-s="h-vec">Vector</a><a href="#h-fp" data-s="h-fp">Floating point</a><a href="#h-mat" data-s="h-mat">Matrix</a><a href="#h-mesi" data-s="h-mesi">MESI</a><a href="#h-hit" data-s="h-hit">Hit / Miss</a><a href="#h-map" data-s="h-map">Mapping</a><a href="#h-code" data-s="h-code">كود الجافا</a><a href="#h-key" data-s="h-key">أنهي أداة</a><a href="#h-hyper" data-s="h-hyper">Hypercube</a><a href="#h-cmp" data-s="h-cmp">المقارنات</a></nav><section id="h-fwd"><h2>سؤال الـ registers من الصفر (CC3 و CC4 و CC5)</h2>
+<h3>الأول، الكلام ده معناه إيه؟</h3>
+<p>تخيل مصنع فيه 5 محطات ورا بعض. كل تعليمة (instruction) بتعدي عليهم بالترتيب:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>المحطة</th><th>بيحصل فيها إيه</th></tr></thead><tbody>
+<tr><td><code dir="ltr">IF</code></td><td>نجيب التعليمة نفسها</td></tr><tr><td><code dir="ltr">ID</code></td><td>نقرا الأرقام اللي محتاجاها من الـ registers</td></tr><tr><td><code dir="ltr">EX</code></td><td>نحسب (جمع أو طرح) في الـ ALU</td></tr><tr><td><code dir="ltr">MEM</code></td><td>نتعامل مع الميموري لو محتاجين</td></tr><tr><td><code dir="ltr">WB</code></td><td>نكتب الناتج في الـ register</td></tr></tbody></table></div>
+<ul><li><b>CC</b> يعني Clock Cycle، أي دقة ساعة. <code dir="ltr">CC3</code> هي الدقة رقم 3 مش أكتر. كل دقة، كل تعليمة تتحرك محطة واحدة، وتعليمة جديدة تدخل.</li>
+<li><b><code dir="ltr">$4</code></b> ده register، يعني درج فيه رقم. السؤال قايلك إن كل درج فيه رقمه + 100، فـ <code dir="ltr">$1</code> فيه 101 و <code dir="ltr">$3</code> فيه 103.</li>
+<li><code dir="ltr">add $4, $1, $3</code> معناها: اجمع <code dir="ltr">$1</code> و <code dir="ltr">$3</code> وحط الناتج في <code dir="ltr">$4</code>. أول واحد هو الناتج (Rd)، والتاني Rs، والتالت Rt.</li>
+<li><b>المشكلة:</b> التعليمة اللي بعدها عايزة <code dir="ltr">$4</code>، بس الناتج لسه ما اتكتبش في الدرج. <b>الـ forwarding</b> إننا نديها الرقم في إيدها على طول من غير ما نستنى.</li></ul>
+<h3>الحل خطوة بخطوة على الورقة</h3>
+<p>السؤال: <b>إيه اللي بيحصل في CC4؟</b></p>
+<ol class="steps">
+<li><b>ارسم الجدول.</b> كل تعليمة تكتب جنبها IF ID EX MEM WB، وكل واحدة تبدأ متأخرة خانة عن اللي فوقها.</li>
+<li><b>حط صباعك على عمود 4 وانزل.</b> هتقرا: I1 في MEM، و I2 في EX، و I3 في ID، و I4 في IF. كده جاوبت "مين في كل stage".</li>
+<li><b>شوف مين في EX.</b> هو I2، يعني <code dir="ltr">sub $7, $4, $5</code>. محتاج رقمين: <code dir="ltr">$4</code> و <code dir="ltr">$5</code>.</li>
+<li><b>اسأل على كل رقم: فيه حد قدامي لسه مطلعه؟</b><ul><li>اللي في MEM مطلعه: اكتب <b>2</b>.</li><li>اللي في WB مطلعه: اكتب <b>1</b>.</li><li>مفيش حد: اكتب <b>0</b>.</li></ul><code dir="ltr">$4</code> طلعه I1 وهو في MEM، يبقى ForwardA = 2. و <code dir="ltr">$5</code> مفيش حد طلعه، يبقى ForwardB = 0.</li>
+<li><b>احسب بالرقم الجديد.</b> <code dir="ltr">$4</code> الجديد = 101 + 103 = 204. يبقى 204 − 105 = <b>99</b>.</li></ol>
+<p>ForwardA للرقم الأول (Rs)، و ForwardB للرقم التاني (Rt). بس كده.</p>
+<h3>before finishing و after finishing</h3>
+<p>بين كل محطتين فيه صندوق بيشيل حاجة التعليمة وهي بتعدي. دول اسمهم pipeline registers، وعشان تعرف كل صندوق فيه مين:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>الصندوق</th><th>فيه التعليمة اللي في</th></tr></thead><tbody>
+<tr><td><code dir="ltr">IF/ID</code></td><td><code dir="ltr">ID</code></td></tr><tr><td><code dir="ltr">ID/EX</code></td><td><code dir="ltr">EX</code></td></tr><tr><td><code dir="ltr">EX/MEM</code></td><td><code dir="ltr">MEM</code></td></tr><tr><td><code dir="ltr">MEM/WB</code></td><td><code dir="ltr">WB</code></td></tr></tbody></table></div>
+<p>السر إن <b>الاسم التاني</b> في الصندوق هو المحطة اللي التعليمة واقفة فيها دلوقتي. وبعد كده الموضوع سهل:</p>
+<ul><li><b>before finishing CC4:</b> بص على عمود <b>4</b>.</li><li><b>after finishing CC4:</b> بص على عمود <b>5</b>. الكل اتحرك محطة.</li></ul>
+<h3>جرب بنفسك</h3>
+<p>دوس على الـ cycle اللي السؤال بيسأل عليها. هتلاقي الحل بنفس الخطوات.</p>
+<div class="tool" id="pipe"></div></section>
+<section id="h-stall"><h2>ارسم جدول الـ pipeline وفين الـ stall</h2>
+<p><b>السؤال عاوز إيه؟</b> تعليمة محتاجة رقم لسه مش جاهز. لو مش هنقدر نديهولها في الوقت، بتقف مكانها دقة. الوقفة دي اسمها stall.</p>
+<ol class="steps"><li>اكتب أول تعليمة: IF ID EX MEM WB.</li><li>التعليمة اللي بعدها محتاجة ناتج اللي فوقها؟ لو لأ، اكتبها عادي متأخرة خانة.</li><li>لو أيوه و <b>فيه forwarding</b>: اللي فوقها <code dir="ltr">LW</code> يبقى stall واحدة بعد الـ ID. اللي فوقها add أو sub يبقى مفيش stall.</li><li>لو أيوه و <b>مفيش forwarding</b>: استنى لحد ما الـ ID بتاعها ييجي تحت الـ WB بتاع اللي فوقها.</li><li>كل اللي تحتها بيتأخر معاها.</li></ol>
+<div class="ex"><b>مثال:</b> <code dir="ltr">LW $2</code> وبعدها <code dir="ltr">ADD $4, $2, $5</code>، وفيه forwarding.<div class="scroll"><table class="pt en"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><th>LW</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><th>ADD</th><td></td><td>IF</td><td>ID</td><td class=st>stall</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div><p>الـ LW جاب الرقم من الميموري في آخر CC4. الـ ADD كان عايزه في أول CC4، فاستنى دقة وأخده في CC5.</p></div>
+<p>للتأكد: عدد الـ cycles = عدد التعليمات + 4 + عدد الـ stalls. هنا 2 + 4 + 1 = 7.</p></section>
+<section id="h-br"><h2>الـ branch لما يتاخد</h2>
+<p><b>السؤال عاوز إيه؟</b> <code dir="ltr">beq</code> معناها "لو الاتنين متساويين، نط للـ label". المعالج مش عارف هينط ولا لأ، فبيجيب اللي بعدها احتياطي. لو نط، اللي جابه ده يترمي ويبقى NOP.</p>
+<ol class="steps"><li>اكتب الـ beq عادي.</li><li>شوف السؤال قال القرار في أنهي stage.</li><li>التعليمة اللي عند الـ label تبدأ IF في الدقة اللي بعد القرار.</li><li>اللي دخلوا قبلها بالغلط يبقوا NOP، وعددهم هو الـ penalty.</li></ol>
+<div class="ex"><b>احفظها:</b> القرار في EX يبقى 2 اترموا. القرار في ID يبقى 1 اترمى.</div></section>
+<section id="h-speed"><h2>مسألة الـ speedup</h2>
+<p><b>السؤال عاوز إيه؟</b> المعالج بالـ pipeline أسرع كام مرة من غيره. يعني الزمن القديم ÷ الزمن الجديد.</p>
+<ol class="steps"><li><b>الزمن القديم:</b> اضرب كل نسبة في عدد الـ cycles بتاعها واجمع، وبعدين اضرب في الـ clock.</li><li><b>الزمن الجديد:</b> الـ clock + الـ overhead.</li><li>اقسم القديم على الجديد.</li></ol>
+<div class="ex"><b>مثال الـ PDF:</b> 40% ALU و 20% branch بياخدوا 4، و 40% memory بياخد 5، والـ clock = 1 ns، والـ overhead = 0.2.<ul><li>القديم = 0.6 × 4 + 0.4 × 5 = 4.4</li><li>الجديد = 1 + 0.2 = 1.2</li><li>الـ speedup = 4.4 ÷ 1.2 = <b>3.7</b></li></ul></div>
+<p>لو السؤال فيه stalls: اقسم الـ CPI القديم على (1 + عدد الـ stalls لكل تعليمة).</p></section>
+<section id="h-vec"><h2>مسألة الـ vector والـ array: كام cycle؟</h2>
+<p><b>السؤال عاوز إيه؟</b> نفس الشغل على 5 أنواع أجهزة، وكل جهاز ياخد كام دقة.</p>
+<ol class="steps"><li><b>عد العمليات لكل عنصر.</b> كل متغير بيتقرا = load، وكل علامة + أو × = عملية، وتخزين الناتج = store.</li><li><b>اضرب في عدد العناصر</b> يطلع عدد التعليمات.</li><li><b>اقسم العناصر على طول الـ vector</b> يطلع عدد الدفعات (batches).</li><li>عوض في الجدول.</li></ol>
+<div class="ex"><b>مثال الـ PDF:</b> <code dir="ltr">C = A + B</code> لـ 128 عنصر. العمليات: 2 load + جمع + store = <b>4</b>. التعليمات 128 × 4 = <b>512</b>. الدفعات 128 ÷ 64 = <b>2</b>. الـ stages = 5.
+<div class="scroll"><table class="stack"><thead><tr><th>الجهاز</th><th>الفكرة</th><th>الحسبة</th></tr></thead><tbody>
+<tr><td>Scalar من غير pipeline</td><td>كل تعليمة بتاخد 5 لوحدها</td><td><code dir="ltr">512 × 5 = 2560</code></td></tr>
+<tr><td>Scalar بـ pipeline</td><td>أول واحدة 5، وبعدها واحدة كل دقة</td><td><code dir="ltr">5 + 511 = 516</code></td></tr>
+<tr><td>Old vector</td><td>8 تعليمات (2 × 4)، كل واحدة 5 + 63 = 68</td><td><code dir="ltr">8 × 68 = 544</code></td></tr>
+<tr><td>SIMD vector</td><td>8 تعليمات، كل واحدة دقة</td><td><code dir="ltr">8 × 1 = 8</code></td></tr>
+<tr><td>Array processor</td><td>عامل لكل عنصر، فالكل يخلص مع بعض</td><td><code dir="ltr">4</code></td></tr></tbody></table></div></div>
+<p>لو عدد الـ PEs أقل من العناصر، اضرب الـ 4 في عدد الدفعات.</p></section>
+<section id="h-fp"><h2>جمع الـ floating point والـ rounding</h2>
+<p><b>السؤال عاوز إيه؟</b> تجمع رقمين الأس بتاعهم مختلف، وبعدين تقرب الناتج.</p>
+<ol class="steps"><li><b>ساوي الأسس.</b> الصغير يكبر، وحرك العلامة بتاعته شمال بعدد الفرق (الرقم نفسه بيتزق يمين).</li><li><b>اجمع.</b></li><li><b>ظبط الشكل</b> لحد ما يبقى فيه 1 واحد قبل العلامة: <code dir="ltr">1.xxx</code>.</li><li><b>قرب:</b> بص على الـ 3 bits الزيادة (GRS) وقارنهم بـ <code dir="ltr">100</code>.</li></ol>
+<div class="ex"><b>التقريب:</b><ul><li>أقل من <code dir="ltr">100</code>: اقطع.</li><li>أكبر من <code dir="ltr">100</code>: زود 1.</li><li>بيساوي <code dir="ltr">100</code>: آخر bit لو 0 سيبه، ولو 1 زود 1.</li></ul>مثال: <code dir="ltr">1.0101 100</code> بيساوي 100 وآخر bit هو 1، يبقى نزود: <code dir="ltr">1.0110</code>.</div></section>
+<section id="h-mat"><h2>ضرب الـ matrices على vector processor</h2>
+<p><b>السؤال عاوز إيه؟</b> تطلع عنصر واحد من الناتج، وتكتب التعليمات.</p>
+<ol class="steps"><li>خد صف من A وعمود من B. <code dir="ltr">C12</code> يعني صف 1 وعمود 2.</li><li>اضرب كل رقم في اللي قصاده.</li><li>اجمع.</li><li>اكتبها 4 تعليمات: <code dir="ltr">VLOAD</code> للصف، <code dir="ltr">VLOAD</code> للعمود، <code dir="ltr">VMUL</code>، <code dir="ltr">VSUM</code>.</li></ol>
+<div class="ex"><b>مثال:</b> الصف [1, 2, 3] والعمود [9, 6, 3]. الضرب [9, 12, 9]، والمجموع <b>30</b>.</div></section>
+<section id="h-mesi"><h2>مسألة الـ MESI</h2>
+<p><b>السؤال عاوز إيه؟</b> كل processor عنده نسخة من المتغير في الـ cache بتاعه. مطلوب بعد كل قراية أو كتابة تقول حالة كل نسخة:</p>
+<div class="scroll"><table><thead><tr><th>الحرف</th><th>معناه ببساطة</th></tr></thead><tbody>
+<tr><td class="m">M</td><td>عندي لوحدي، وأنا غيرتها</td></tr><tr><td class="e">E</td><td>عندي لوحدي، وما غيرتهاش</td></tr><tr><td class="s">S</td><td>عندي وعند غيري</td></tr><tr><td class="i">I</td><td>مش عندي، أو قديمة</td></tr></tbody></table></div>
+<ol class="steps"><li>اعمل عمود لكل processor مع كل متغير. 2 processors و 3 variables يبقى 6 أعمدة. أول صف كله I.</li><li>اقرا السطر، مثلًا "P0 write A"، وبص على عمودين A <b>بس</b>. الباقي انسخه زي ما هو.</li><li><b>لو read:</b><ul><li>عندي النسخة أصلًا: مفيش تغيير.</li><li>مش عندي ولا عند التاني: أنا E.</li><li>مش عندي وعند التاني: إحنا الاتنين S.</li></ul></li><li><b>لو write:</b> أنا M والتاني I. دايمًا.</li></ol>
+<div class="ex"><b>مثال:</b> P0 read A (يبقى E)، بعدها P1 read A (الاتنين S)، بعدها P0 write A (P0 يبقى M و P1 يبقى I).</div>
+<p>اختار processor وعملية ومتغير، ودوس "نفذ الخطوة". خمن الأول وبعدين شوف:</p>
+<div class="tool" id="mesi"></div></section>
+<section id="h-hit"><h2>hit ولا miss؟</h2>
+<p><b>السؤال عاوز إيه؟</b> hit يعني لقيت الداتا عندي في الـ cache. miss يعني مش عندي ولازم أجيبها.</p>
+<ol class="steps"><li>شوف <b>اللي بينفذ</b> حالته إيه. M أو E أو S يبقى <b>hit</b>. I يبقى <b>miss</b>.</li><li>ما تبصش على التاني عشان تحدد hit أو miss. حتى لو هو عنده الداتا، أنا I يبقى miss.</li><li>بعدها طبق قاعدة الـ read أو الـ write اللي فوق.</li><li>التاني كان M؟ زود جملة: it writes back to memory first.</li></ol>
+<p>لما السؤال يقول "Change:" اعتبره سؤال جديد وابدأ من الأول. الأربع أسئلة المتسلسلة في تابة MCQ من 14 لـ 17.</p></section>
+<section id="h-map"><h2>الـ cache mapping</h2>
+<p><b>السؤال عاوز إيه؟</b> كل block بيروح أنهي مكان في الـ cache، ولما تطلبه تاني هتلاقيه ولا حد طرده.</p>
+<ol class="steps"><li>احسب المكان بباقي القسمة (MOD). في الـ direct اقسم على عدد الـ lines. في الـ set-associative اقسم على عدد الـ sets.</li><li>عدد الـ sets = الـ lines ÷ الـ ways. مثلًا 8 ÷ 2 = 4.</li><li>امشي على الـ blocks واحد واحد: موجود في مكانه يبقى hit، مش موجود يبقى miss واكتبه مكانه.</li></ol>
+<div class="ex"><b>مثال:</b> 8 lines و blocks بالترتيب 0، 8، 0. في الـ direct باقي قسمة 0 و 8 على 8 هو 0، فالاتنين على نفس المكان وبيطردوا بعض: 3 miss. في الـ 2-way المكان فيه كرسيين، فالـ 0 التانية hit.</div>
+<p><b>write-through:</b> بكتب عندي وفي الميموري فورًا. <b>write-back:</b> بكتب عندي بس، والميموري تفضل قديمة لحد بعدين. في الاتنين باقي الـ caches قديمة.</p></section>
+<section id="h-code"><h2>سؤال الكود بالجافا</h2>
+<p><b>السؤال عاوز إيه؟</b> قصة فيها ناس كتير بيشتغلوا على حاجة واحدة في نفس الوقت، وإنت تمنعهم يبوظوها. افهم الكلمات الأول:</p>
+<ul><li><b>Thread:</b> عامل. <b>Runnable:</b> ورقة مكتوب فيها شغل العامل، والشغل جوه <code dir="ltr">run()</code>.</li><li><b>Shared object:</b> الحاجة اللي الكل بيشتغل عليها، زي خزنة الفلوس.</li><li><b>synchronized:</b> أوضة بمفتاح واحد، يدخلها واحد بس في المرة.</li></ul>
+<ol class="steps"><li><b>طلع من القصة الحاجة المشتركة</b> (تذاكر، رصيد، عداد). دي الـ class الأولى، واللي بيغيرها يبقى <code dir="ltr">synchronized</code>.</li><li><b>طلع الشغل</b> (عميل بيحجز). دي الـ class التانية، <code dir="ltr">implements Runnable</code>.</li><li><b>اكتب الـ main:</b> object مشترك <b>واحد</b>، وبعده الـ threads، وبعدهم <code dir="ltr">start()</code> ثم <code dir="ltr">join()</code>.</li><li>ارجع للقصة وضيف الأدوات الزيادة من الجدول اللي تحت.</li></ol>
+<p>احفظ الهيكل ده، وغير الأسماء حسب القصة:</p>
+<div class="codebox"><button class="copy" type="button">انسخ الكود</button><pre>// 1) Shared class
+class Shared {
+    private int data;
+    public synchronized void update() { data++; }  // critical section
+    public int get() { return data; }
+}
+
+// 2) Task class
+class Worker implements Runnable {
+    private Shared s;
+    public Worker(Shared s) { this.s = s; }
+
+    @Override
+    public void run() {
+        s.update();
+    }
+}
+
+// 3) Main class
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Shared s = new Shared();
+        Thread t1 = new Thread(new Worker(s));
+        Thread t2 = new Thread(new Worker(s));
+        t1.start(); t2.start();
+        t1.join();  t2.join();
+        System.out.println(s.get());
+    }
+}</pre></div>
+<p>لو القصة عن server، بدل سطور الـ Thread حط دي:</p>
+<pre>ExecutorService pool = Executors.newFixedThreadPool(5);
+for (int i = 0; i &lt; 10; i++) pool.execute(new Worker(s));
+pool.shutdown();
+while (!pool.isTerminated()) { }</pre>
+<p>لو طلب <code dir="ltr">extends Thread</code>: اكتب <code dir="ltr">class Worker extends Thread</code>، وفي الـ main <code dir="ltr">new Worker(s).start()</code> على طول.</p></section>
+<section id="h-key"><h2>لو القصة قالت كذا، اكتب كذا</h2>
+<div class="scroll"><table class="stack keys"><thead><tr><th>القصة</th><th>اكتب</th><th>زي إيه</th></tr></thead><tbody>
+<tr><td>حاجة مشتركة بتتغير</td><td><code dir="ltr">synchronized</code></td><td>أوضة بمفتاح واحد</td></tr>
+<tr><td>عداد بسيط بس</td><td><code dir="ltr">AtomicInteger</code></td><td>عداد ما يتلخبطش لوحده</td></tr>
+<tr><td>3 بس مع بعض</td><td><code dir="ltr">Semaphore(3)</code></td><td>أوضة فيها 3 كراسي. <code dir="ltr">acquire()</code> تقعد و <code dir="ltr">release()</code> تقوم</td></tr>
+<tr><td>الكل يعرف فورًا إن حاجة اتغيرت</td><td><code dir="ltr">volatile</code></td><td>سبورة الكل شايفها</td></tr>
+<tr><td>واحد يستنى التاني</td><td><code dir="ltr">wait()</code> و <code dir="ltr">notifyAll()</code></td><td>نام لحد ما حد يصحيك</td></tr>
+<tr><td>server وطلبات كتير</td><td><code dir="ltr">ExecutorService</code></td><td>فريق موظفين ثابت</td></tr>
+<tr><td>اللي مستني أكتر يدخل الأول</td><td><code dir="ltr">ReentrantLock(true)</code></td><td>طابور بالدور</td></tr>
+<tr><td>متغير static و كذا object</td><td><code dir="ltr">static synchronized</code></td><td>مفتاح واحد للعمارة كلها</td></tr>
+<tr><td>اطبع بعد ما الكل يخلص</td><td><code dir="ltr">join()</code></td><td>استنى العامل يخلص</td></tr></tbody></table></div>
+<p><b>Deadlock:</b> لو لقيت قفلين (locks)، بص كل thread بياخدهم بأنهي ترتيب. لو معكوس يبقى deadlock، والحل إن الاتنين ياخدوهم بنفس الترتيب.</p></section>
+<section id="h-hyper"><h2>الـ hypercube والـ omega</h2>
+<p><b>السؤال عاوز إيه؟</b> توصل رسالة من مكان لمكان وتكتب الطريق.</p>
+<ol class="steps"><li><b>Hypercube:</b> اكتب الرقمين binary تحت بعض. كل خانة مختلفة = خطوة واحدة.</li><li>في كل خطوة غير خانة واحدة بس لحد ما توصل.</li><li><b>Omega:</b> امشي على رقم المكان من الشمال: 0 اطلع من المخرج اللي فوق، و 1 من اللي تحت.</li></ol>
+<div class="ex"><b>مثال:</b> من 5 (<code dir="ltr">0101</code>) لـ 12 (<code dir="ltr">1100</code>). الخانات المختلفة 2، يبقى خطوتين: <code dir="ltr">0101 → 1101 → 1100</code>.</div></section>
+<section id="h-cmp"><h2>أسئلة المقارنة</h2>
+<ol class="steps"><li>ارسم جدول: عمود لكل جهاز، وصف لكل نقطة طلبها السؤال.</li><li>اكتب في الخانة رقم أو كلمتين. مثلًا Cray-1: <code dir="ltr">1 word/cycle</code>، و AVX-512: <code dir="ltr">16 × 32-bit words/cycle</code>.</li><li>اختم بالفرق الأساسي: Cray-1 العناصر بتعدي واحد ورا التاني، و AVX-512 العناصر مع بعض. نفس الفكرة في vector ضد array.</li></ol></section>
+</div>
+<div id="p-mcq" role="tabpanel" aria-labelledby="t-mcq" hidden><div class="mbar"><p id="score"></p><div class="track"><div id="bar"></div></div></div><div class="row"><button class="act" id="mall" type="button">اظهر كل الإجابات</button><button class="act" id="mreset" type="button">ابدأ من الأول</button></div><ol id="qs"></ol></div>
+<div id="p-sum" role="tabpanel" aria-labelledby="t-sum" hidden><nav class="links"><a href="#s3" data-s="s3">Lec 3</a><a href="#s4" data-s="s4">Lec 4</a><a href="#s5" data-s="s5">Lec 5</a><a href="#s6" data-s="s6">Lec 6</a><a href="#s7" data-s="s7">Lec 7</a><a href="#s8" data-s="s8">Lec 8 و 9</a></nav><section class="lec l3" id="s3"><h2><span>Lecture 3:</span> Performance و Pipeline Hazards</h2><div class="cols"><div><h3>قوانين الأداء</h3>
+<ul><li><code dir="ltr">CPU time = IC × CPI × Clock cycle time</code></li><li><code dir="ltr">Average CPI = Σ (نسبة النوع × CPI بتاعه)</code></li><li><code dir="ltr">Speedup = زمن unpipelined / زمن pipelined</code></li><li><code dir="ltr">CPI pipelined = 1 + stalls per instruction</code></li></ul>
+</div><div><h3>أنواع الـ hazards</h3>
+<ul><li><b>Structural:</b> اتنين عايزين نفس الجهاز في نفس الـ cycle، زي memory port واحد لـ load و fetch. الحل stall، أو تزود الـ resources (instruction cache و data cache منفصلين).</li><li><b>Data:</b> تعليمة محتاجة قيمة لسه ما اتكتبتش.</li><li><b>Control:</b> الـ PC الجاي مش معروف بسبب branch.</li></ul>
+</div><div><h3>حل الـ data hazard</h3>
+<ul><li><b>Stall (bubble):</b> بتوقف التعليمة وكل اللي بعدها، واللي قبلها بيكمل. بتقلل الأداء.</li><li><b>Forwarding:</b> بتاخد النتيجة من <code dir="ltr">EX/MEM</code> أو <code dir="ltr">MEM/WB</code> على دخل الـ ALU على طول.</li><li><b>Out of order execution:</b> Tomasulo's algorithm.</li></ul>
+</div><div><h3>الـ forwarding unit</h3>
+<ul><li><code dir="ltr">Forward = 0</code> من register file، و <code dir="ltr">2</code> من <code dir="ltr">EX/MEM</code>، و <code dir="ltr">1</code> من <code dir="ltr">MEM/WB</code>.</li><li>شرط 2: <code dir="ltr">EX/MEM.RegWrite = 1</code> و <code dir="ltr">EX/MEM.Rd = ID/EX.Rs</code> (أو Rt).</li><li>شرط 1: نفس الكلام على <code dir="ltr">MEM/WB</code>، بشرط إن <code dir="ltr">EX/MEM</code> مش كاتب نفس الـ register، لأن الأحدث هو اللي يكسب.</li><li>الـ register file: كتابة في النص الأول من الـ cycle وقراية في النص التاني.</li></ul>
+</div></div></section><section class="lec l3" id="s4"><h2><span>Lecture 4:</span> Stall implementation و Control Hazard</h2><div class="cols"><div><h3>Load-use hazard</h3>
+<ul><li>LW بعدها على طول تعليمة محتاجة نفس الـ register: الـ forwarding لوحده ما ينفعش، لازم stall واحدة وبعدها forwarding من <code dir="ltr">MEM/WB</code>.</li><li><b>حل software:</b> الـ compiler يحط NOP. عيبه إننا بنعتمد على الـ compiler.</li><li><b>حل hardware:</b> hazard detection unit في مرحلة ID، بتكرر الـ ID وتحافظ على قيم <code dir="ltr">IF/ID</code>.</li></ul>
+</div><div><h3>Control hazard</h3>
+<ul><li>القرار بيتاخد في EX، يعني الـ PC الجاي مش معروف إلا بعد 2 cycles. لو الـ branch اتاخد نعمل flush (zap) للي اتجاب غلط ونحوله NOP.</li><li>لو نقلنا حساب العنوان والشرط لـ ID، الخسارة تبقى 1 cycle.</li><li>سلايد 18 بيقول إن التصميم الأصلي خسارته 3 cycles، وسلايد 12 بيقول القرار في EX والخسارة 2. اقرا السؤال وشوف القرار في أنهي stage.</li></ul>
+</div><div><h3>الحلول</h3>
+<ul><li><b>Stall:</b> وقف الـ fetch لحد ما النتيجة تبان. خسارة كبيرة.</li><li><b>Delayed branch:</b> التعليمة اللي بعد الـ branch بتتنفذ دايمًا، والـ compiler يحط فيها حاجة مفيدة أو NOP. ده MIPS الأصلي.</li><li><b>Predict:</b> خمن وكمل، والخسارة بس لو التخمين غلط.</li></ul>
+</div></div></section><section class="lec l5" id="s5"><h2><span>Lecture 5:</span> Arithmetic Pipelining و Vector و Array</h2><div class="cols"><div><h3>Floating-point addition</h3>
+<ul><li><b>Align:</b> كبر الأس الصغير وحرك الـ mantissa بتاعته يمين.</li><li><b>Add mantissas</b> بعد ما الأسس تتساوى.</li><li><b>Normalize:</b> الشكل <code dir="ltr">1.xxx</code>. مثال: <code dir="ltr">10.1010 × 2^8</code> تبقى <code dir="ltr">1.01010 × 2^9</code>.</li><li><b>Round.</b></li><li>بعد ما الـ pipeline يتملي، بيطلع نتيجة كل cycle. الزمن = <code dir="ltr">k + (n − 1)</code>.</li></ul>
+</div><div><h3>Rounding و GRS</h3>
+<ul><li>G أول bit زيادة، R التاني، S هو OR للباقي كله.</li><li><b>Nearest even (الـ default):</b> <code dir="ltr">000</code> سيبها، أقل من <code dir="ltr">100</code> اقطع، أكبر من <code dir="ltr">100</code> زود 1، و <code dir="ltr">100</code> بالظبط خلي آخر bit يبقى 0.</li><li><b>Down (−∞):</b> الموجب اقطع، والسالب زود 1.</li><li><b>Up (+∞):</b> الموجب زود 1، والسالب اقطع.</li><li><b>Truncate:</b> اقطع دايمًا.</li></ul>
+</div><div><h3>Vector processor</h3>
+<ul><li>تعليمة واحدة على array كامل (SIMD): <code dir="ltr">VADD V1, V2, V3</code>.</li><li>المكونات: main memory، و IPU بيقرر scalar ولا vector، و scalar processor، و vector instruction controller، و vector registers، و pipelines، و vector access controller بينقل الداتا.</li><li><b>Memory banks:</b> كل bank يدي word في الـ cycle. 8 banks و 64 عنصر يعني 8 cycles.</li><li><b>Stride:</b> عناصر ورا بعض أسرع، والعمود في matrix محتاج strided access.</li><li>في القديم كل vector instruction بتدفع startup من جديد. في الـ scalar pipeline بتدفعه مرة واحدة.</li><li>كويس في الشغل المنتظم (AI، graphics، weather)، ووحش في الكود المليان branches.</li></ul>
+</div><div><h3>Array processor</h3>
+<ul><li>PEs كتير متشابهة، كل واحد معاه ALU و registers و local memory، و control unit واحدة بتبعت نفس التعليمة للكل. مثاله الـ GPU.</li><li>الـ PEs بيتكلموا عن طريق interconnection network: mesh أو hypercube أو ring.</li></ul>
+</div></div></section><section class="lec l6" id="s6"><h2><span>Lecture 6:</span> Multiprocessors</h2><div class="cols"><div><h3>أنواع الأنظمة</h3>
+<ul><li><b>Multiprocessor:</b> كذا CPU على RAM مشتركة و OS واحد. <b>Multicomputer:</b> كل CPU بميموريته (cluster).</li><li><b>Tightly coupled:</b> shared memory، ينفع لما الـ tasks بتتكلم كتير مع بعض. SMP (ميموري مركزية) أو NUMA (محلية ومشتركة).</li><li><b>Loosely coupled:</b> كل واحد local memory والكلام بـ message passing في packets. أحسن لما التفاعل قليل.</li><li>الفايدة: reliability (لو واحد وقع التاني يكمل) و performance.</li></ul>
+</div><div><h3>Interconnection structures</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>النوع</th><th>الفكرة</th><th>الميزة والعيب</th></tr></thead><tbody>
+<tr><td>Time-shared bus</td><td>طريق واحد للكل</td><td>رخيص، بس نقلة واحدة في المرة. الـ dual bus بيخفف الزحمة بـ local memory</td></tr>
+<tr><td>Multiport memory</td><td>bus لكل CPU مع كل module</td><td>سريع، بس كابلات كتير وغالي. الأولوية ثابتة: CPU1 الأعلى</td></tr>
+<tr><td>Crossbar switch</td><td>switch عند كل تقاطع</td><td>طريق منفصل لكل module، بس الـ hardware كبير ومعقد</td></tr>
+<tr><td>Multistage (Omega)</td><td>switches من نوع 2×2 على مراحل</td><td>طريق واحد بالظبط لكل source و destination، وبعض الطلبات بتتعارض</td></tr>
+<tr><td>Hypercube</td><td><code dir="ltr">N = 2^n</code> node وكل node ليه n جيران</td><td>loosely coupled، والجيران بيختلفوا في bit واحد</td></tr></tbody></table></div>
+<ul><li><b>Omega routing:</b> أول level بيبص على أول bit من الشمال (MSB). 0 فوق و 1 تحت.</li><li><b>Hypercube routing:</b> S XOR D، وكل 1 هو dimension هتعديه. أبعد مسافة n.</li></ul>
+</div></div></section><section class="lec l7" id="s7"><h2><span>Lecture 7:</span> Cache Coherence</h2><div class="cols"><div><h3>أساسيات الـ cache</h3>
+<ul><li><b>Temporal locality:</b> هتستخدم نفس الداتا تاني. <b>Spatial:</b> هتستخدم اللي جنبها.</li><li>L1 الأسرع والأصغر جوه كل core، و L2 في النص، و L3 الأكبر ومشترك بين كل الـ cores.</li><li><b>Cache line:</b> 64 byte عادة، ومعاه tag و valid bit و dirty bit.</li></ul>
+</div><div><h3>Mapping</h3>
+<ul><li><b>Direct:</b> <code dir="ltr">line = address MOD lines</code>. بسيط بس conflicts كتير.</li><li><b>Fully associative:</b> أي مكان. مرن بس hardware غالي، زي الـ TLB.</li><li><b>Set-associative:</b> <code dir="ltr">set = address MOD sets</code> وأي line جوه الـ set. الأشهر.</li><li>الاستبدال: LRU (أحسن hit rate)، FIFO، Random.</li></ul>
+</div><div><h3>مشكلة الـ coherence</h3>
+<ul><li><b>Write-through:</b> بيكتب في الـ cache والميموري. الميموري صح، بس باقي الـ caches قديمة.</li><li><b>Write-back:</b> بيكتب في الـ cache بس. الميموري وباقي الـ caches قيمتهم قديمة.</li><li>المشكلة بتظهر في الداتا المشتركة اللي بتتكتب. الـ read-only مفيهاش مشكلة.</li></ul>
+</div><div><h3>الحلول</h3>
+<ul><li>cache مشترك واحد للكل: بيبعد الـ cache عن الـ CPU وأبطأ.</li><li>الـ compiler يعلم الداتا cachable و noncachable.</li><li>جدول مركزي: RO لكل الـ caches، و RW في cache واحد بس.</li><li><b>Hardware (snoopy):</b> كل cache controller بيراقب الـ bus ويعمل update أو invalidate. أسرع وشفاف للبرنامج، ومناسب للأنظمة الصغيرة.</li></ul>
+</div><div><h3>MESI</h3>
+<ul><li><b class="m">M</b> متعدلة وعندي أنا بس. <b class="e">E</b> زي الميموري وعندي أنا بس. <b class="s">S</b> زي الميموري وممكن عند غيري. <b class="i">I</b> مش صالحة.</li></ul>
+<div class="scroll"><table><thead><tr><th>الحدث</th><th>عندي</th><th>عند غيري</th></tr></thead><tbody>
+<tr><td>Read hit</td><td>زي ما هي</td><td>مفيش</td></tr>
+<tr><td>Read miss</td><td><code dir="ltr">I → S</code> أو <code dir="ltr">I → E</code></td><td><code dir="ltr">S, E, M → S</code></td></tr>
+<tr><td>Write hit</td><td><code dir="ltr">S, E → M</code></td><td><code dir="ltr">→ I</code></td></tr>
+<tr><td>Write miss</td><td><code dir="ltr">I → M</code></td><td><code dir="ltr">→ I</code></td></tr></tbody></table></div>
+<ul><li>في read miss لو حد عنده نسخة، بتيجي منه هو (cache-to-cache transfer) مش من الميموري.</li><li>الـ write miss بيبعت RWITM على الـ bus: read with intent to modify.</li></ul>
+</div></div></section><section class="lec l8" id="s8"><h2><span>Lecture 8 و 9:</span> Concurrency و Synchronization</h2><div class="cols"><div><h3>الأساس</h3>
+<ul><li><b>Race condition:</b> النتيجة بتعتمد على مين نفذ الأول. نوعين: read-modify-write زي <code dir="ltr">count++</code>، و check-then-act زي حجز التذكرة.</li><li>المشكلة في الـ cooperative processes بس، مش الـ independent.</li><li>شكل الكود: entry section، critical section، exit section، remainder section.</li><li><code dir="ltr">start()</code> بيعمل thread جديد. <code dir="ltr">run()</code> لوحدها بتتنفذ في نفس الـ thread. الـ Runnable object هو المهمة مش الـ thread.</li></ul>
+</div><div><h3>حلول الـ hardware</h3>
+<ul><li>تقفل الـ interrupts: ينفع في uniprocessor بس.</li><li><b>Memory barrier:</b> بيجبر كل الـ loads والـ stores تخلص وتبان للكل قبل اللي بعدها.</li><li>Strongly ordered: التعديل يبان فورًا. Weakly ordered: ممكن يتأخر.</li><li><b>Atomic variables:</b> <code dir="ltr">getAndSet</code> (test and set)، <code dir="ltr">compareAndExchange</code> (compare and swap)، <code dir="ltr">addAndGet</code>.</li></ul>
+</div><div><h3>volatile</h3>
+<ul><li>بيحل حاجتين: visibility و reordering. ما بيحلش الـ race condition.</li><li>مثال <code dir="ltr">stopcount</code>: من غير volatile الـ compiler بيشيك مرة واحدة ويدخل infinite loop.</li></ul>
+</div><div><h3>Semaphore</h3>
+<ul><li><code dir="ltr">acquire()</code> و <code dir="ltr">release()</code>، وبيسمح لـ N يدخلوا مع بعض. لو N أكبر من 1 الـ race لسه ممكن يحصل جوه.</li></ul>
+</div><div><h3>Monitor و synchronized</h3>
+<ul><li>كل object ليه lock واحد. <b>Entry set</b> للي مستنيين القفل، و <b>wait set</b> للي عملوا <code dir="ltr">wait()</code>.</li><li>بيدي حاجتين: mutual exclusion (<code dir="ltr">synchronized</code>) و cooperation (<code dir="ltr">wait</code> و <code dir="ltr">notify</code>).</li><li>Method: القفل على الـ object. Block: <code dir="ltr">synchronized(this) { }</code> لسطور معينة. Static: القفل على الـ class.</li><li><code dir="ltr">wait()</code> بيسيب القفل وينام. <code dir="ltr">notify()</code> بيصحي واحد عشوائي. <code dir="ltr">notifyAll()</code> بيصحي الكل. التلاتة لازم يتنادوا وإنت ماسك القفل.</li><li>كمان بيحل visibility و reordering زي volatile.</li><li>عيوبه: thread واحد بس، ومفيش ضمان للترتيب (fairness).</li></ul>
+</div><div><h3>Deadlock و ReentrantLock</h3>
+<ul><li><b>Deadlock:</b> كل واحد ماسك حاجة ومستني اللي مع التاني. الحل: نفس ترتيب الأقفال.</li><li><code dir="ltr">ReentrantLock(true)</code>: القفل للي مستني أكتر. لازم <code dir="ltr">lock()</code> و <code dir="ltr">unlock()</code> بإيدك.</li></ul>
+</div><div><h3>Thread pool</h3>
+<ul><li>بيعيد استخدام الـ threads بدل ما يعمل ويمسح مع كل request، وبيحدد العدد عشان الميموري ما تخلصش.</li><li><code dir="ltr">newSingleThreadExecutor()</code> بالترتيب. <code dir="ltr">newFixedThreadPool(n)</code> عدد ثابت. <code dir="ltr">newCachedThreadPool()</code> بيكبر ويصغر لوحده.</li><li>الترتيب: <code dir="ltr">execute()</code> وبعدين <code dir="ltr">shutdown()</code> وبعدين استنى <code dir="ltr">isTerminated()</code>.</li></ul>
+</div></div></section></div>
+</div></main></div>
+<script>const Q=[
+{l:"Lec 3",q:"`add $4,$1,$3` is followed by `sub $7,$4,$5`. At the beginning of CC4, where is the new value of $4?",o:["In the register file","In the EX/MEM pipeline register","In the MEM/WB pipeline register","In data memory"],a:1,x:"الـ ALU خلصت في CC3 والنتيجة اتكتبت في آخره في `EX/MEM`. هتوصل `MEM/WB` بعد CC4، والـ register file في CC5."},
+{l:"Lec 3",q:"In a 5-stage pipeline, an `add` starts in CC1. When is its result written to the register file?",o:["End of CC3","End of CC4","Second half of CC5","First half of CC5"],a:3,x:"الـ WB في CC5، والكتابة في النص الأول. عشان كده تعليمة بتعمل ID في CC5 بتقرا القيمة الجديدة عادي."},
+{l:"Lec 3",q:"What does ForwardB = 1 mean?",o:["The second ALU operand comes from MEM/WB","The first ALU operand comes from MEM/WB","The second ALU operand comes from EX/MEM","The second ALU operand comes from the register file"],a:0,x:"B يعني تاني operand (Rt). والرقم 1 يعني `MEM/WB`، و 2 يعني `EX/MEM`، و 0 يعني register file."},
+{l:"Lec 3",q:"`add $1,$2,$3` then `add $1,$1,$4` then `sub $5,$5,$1`. Where does `sub` get $1 from?",o:["MEM/WB, from the first add","The register file","EX/MEM, from the second add","It must stall for one cycle"],a:2,x:"الاتنين كتبوا في $1، فناخد الأحدث، وهو اللي قبلها على طول. ده سبب الشرط الزيادة في معادلة `MEM/WB`."},
+{l:"Lec 4",q:"With full forwarding, `LW $2,0($1)` is followed directly by `ADD $4,$2,$5`. What happens?",o:["No stall, EX/MEM forwarding","1 stall, then MEM/WB forwarding","2 stalls, no forwarding","1 stall, then EX/MEM forwarding"],a:1,x:"الداتا بتطلع من الميموري في آخر CC4، فلازم نستنى cycle واحدة ونجيبها من `MEM/WB`."},
+{l:"Lec 4",q:"The branch decision is moved from EX to ID. If the branch is taken, how many fetched instructions are flushed?",o:["0","3","2","1"],a:3,x:"القرار في EX يعني 2 اتجابوا غلط، وفي ID يعني 1 بس."},
+{l:"Lec 5",q:"A 4-stage floating-point adder pipeline performs 10 additions. How many cycles are needed?",o:["40","14","13","10"],a:2,x:"`k + (n − 1) = 4 + 9 = 13`. الغلطة المشهورة إنك تضرب 4 × 10."},
+{l:"Lec 5",q:"Round 1.0101|100 (4 fraction bits, GRS = 100) using round to nearest even.",o:["1.0110","1.0101","1.0100","1.0111"],a:0,x:"GRS = 100 يعني في النص بالظبط، فنخلي آخر bit يبقى 0. هو 1 دلوقتي (فردي) فنزود 1. لو كان أصلًا 0 كنا سبناه."},
+{l:"Lec 5",q:"Extra bits after the stored mantissa are 101101. What is GRS?",o:["100","110","101","111"],a:2,x:"G = 1، R = 0، و S هو OR للباقي (1101) = 1. يبقى 101، يعني أكبر من النص، فنزود."},
+{l:"Lec 5",q:"Round −1.0001|111 toward −∞ (round down).",o:["−1.0001","−1.0010","−1.0000","−1.0011"],a:1,x:"ناحية سالب ما لا نهاية يعني السالب يبقى أكتر سالبية، فنزود الـ mantissa. لو الرقم موجب كنا هنقطع بس."},
+{l:"Lec 5",q:"Which statement describes an array processor?",o:["Elements enter one deep pipeline one after another","Each PE fetches and decodes its own instructions","It uses one very wide scalar ALU","Many PEs run the same instruction on different elements at the same time"],a:3,x:"ده spatial parallelism. الـ PE ما بيعملش fetch ولا decode، الـ control unit هي اللي بتبعتله."},
+{l:"Lec 6",q:"Tasks rarely need to communicate with each other. Which system is most efficient?",o:["Loosely coupled","Tightly coupled","Time-shared common bus","Multiport memory"],a:0,x:"الـ loosely coupled أحسن لما التفاعل قليل، لأن الكلام بينهم messages بطيئة. التفاعل الكتير محتاج tightly coupled."},
+{l:"Lec 6",q:"In an omega network, a request goes to memory 101. What are the switch outputs at levels 1, 2 and 3?",o:["Upper, lower, upper","Lower, lower, upper","Lower, upper, lower","Upper, upper, lower"],a:2,x:"نبدأ من الـ MSB: 1 تحت، 0 فوق، 1 تحت."},
+{l:"Lec 7",g:"hit",q:"P1 has X in state E. No other cache has X. P1 writes X. What happens?",o:["Write hit, E → M, no invalidate needed","Write miss, I → M","Write hit, E → S","Write hit, E → M, others are invalidated on the bus"],a:0,x:"عندي النسخة يبقى hit. و E معناها مفيش غيري، فمفيش حاجة تتبعت على الـ bus."},
+{l:"Lec 7",g:"hit",q:"Change: X is in state S in both P1 and P2. P1 writes X. What happens?",o:["Write miss, both become M","Write hit, P1 becomes M and P2 stays S","Write miss, P1 becomes E","Write hit, an invalidate is broadcast, P1 becomes M and P2 becomes I"],a:3,x:"لسه hit لأن P1 عنده نسخة صالحة. الفرق إن فيه حد تاني، فلازم يبعت invalidate."},
+{l:"Lec 7",g:"hit",q:"Change: X is I in P1 and M in P2. P1 writes X. What happens?",o:["Write hit, P1 becomes M","Write miss, P2 writes back to memory and becomes I, P1 becomes M","Write miss, both become S","Write miss, P2 stays M"],a:1,x:"P1 عنده I يبقى miss حتى لو P2 عنده النسخة. P2 كان M فلازم يكتب في الميموري الأول، وبعدين I."},
+{l:"Lec 7",g:"hit",q:"Change: X is I in P1 and M in P2. P1 reads X. What happens?",o:["Read hit, no change","Read miss, P1 becomes E and P2 becomes I","Read miss, P2 supplies the value and updates memory, both become S","Read miss, P1 becomes S and P2 stays M"],a:2,x:"نفس الحالة بس read بدل write. الـ read ما بيلغيش نسخة حد، بيخلي الاتنين S، و P2 بيحدث الميموري لأنه كان M."},
+{l:"Lec 7",q:"A direct-mapped cache has 8 lines and is empty. Blocks are accessed in the order 0, 8, 0, 8. How many hits?",o:["0","1","2","3"],a:0,x:"`0 MOD 8 = 0` و `8 MOD 8 = 0`، نفس الـ line. كل واحد بيطرد التاني، فكله miss."},
+{l:"Lec 7",q:"Change: the same 8 lines are now 2-way set-associative (4 sets). Same order 0, 8, 0, 8. How many hits?",o:["0","1","4","2"],a:3,x:"الاتنين في set 0، بس الـ set فيه مكانين. أول اتنين miss (الـ cache كان فاضي)، والاتنين التانيين hit."},
+{l:"Lec 7",q:"P1, P2 and P3 all have X = 52. P1 stores 120 using write-back. Which copies are now out of date?",o:["Only main memory","P2, P3 and main memory","Only P2 and P3","None"],a:1,x:"في write-back الميموري ما بتتحدثش وقت الـ store. لو كان write-through كانت الإجابة P2 و P3 بس."},
+{l:"Lec 8",q:"Two threads run `if(tickets>0) tickets--;` with no synchronization. Which race condition is this?",o:["Read-modify-write only","Deadlock","Check-then-act","Reordering"],a:2,x:"بيشيك وبعدين ينفذ، والتاني ممكن يدخل بين الاتنين. أما `count++` لوحدها فهي read-modify-write."},
+{l:"Lec 8",q:"Which problem is NOT solved by `volatile`?",o:["Visibility between CPU caches","Instruction reordering","An infinite loop on a cached flag","Lost updates in count++ from two threads"],a:3,x:"`volatile` بيخلي القيمة تتشاف بس، ما بيمنعش اتنين يزودوا في نفس الوقت."},
+{l:"Lec 8",q:"What happens if you call `t.run()` instead of `t.start()`?",o:["run() executes in the current thread, no new thread is created","A new thread is created normally","A compile error occurs","The thread waits in the entry set"],a:0,x:"`start()` هي اللي بتعمل thread جديد وبتنادي `run()` جواه. `run()` لوحدها method عادية."},
+{l:"Lec 8",q:"`Semaphore sem = new Semaphore(3)` and 4 threads call `sem.acquire()`. Inside, they do `val++`. Which is true?",o:["Only one thread enters, so val is safe","3 threads enter together, so val++ can still have a race condition","All 4 threads enter together","It causes a compile error"],a:1,x:"الرابع يستنى لحد ما واحد يعمل `release()`. وبما إن 3 جوه مع بعض، الـ `val++` مش محمية. للحماية لازم `Semaphore(1)` أو `synchronized`."},
+{l:"Lec 9",q:"`count` is static. `increment()` is `synchronized` but not static. Two Counter objects are used by 4 threads. The result is:",o:["Always correct","A deadlock","May be wrong, because each object has its own lock","A compile error"],a:2,x:"قفلين مختلفين على متغير واحد. الحل `static synchronized`، القفل يبقى على الـ class. جربت الكود وطلع 3049322 بدل 4000000."},
+{l:"Lec 9",q:"A thread calls `wait()` inside a synchronized method. What happens to the lock?",o:["It is kept until the thread wakes up","It is moved to the main thread","It is destroyed","It is released, and the thread enters the wait set"],a:3,x:"ده الفرق بينها وبين `while(empty);` اللي بتفضل ماسكة القفل وتعمل deadlock."},
+{l:"Lec 9",q:"Which statement about `notifyAll()` is correct?",o:["It wakes all waiting threads, but they must get the lock before continuing","It releases the lock immediately","It wakes one random thread","It can be called without owning the lock"],a:0,x:"بيصحيهم كلهم، بس اللي نادى بيفضل ماسك القفل لحد ما يخرج، وبعدها يتنافسوا عليه."},
+{l:"Lec 9",q:"You need the longest-waiting thread to get the lock first. What do you use?",o:["synchronized","new ReentrantLock(true)","volatile","new ReentrantLock(false)"],a:1,x:"`true` يعني fair. الـ `synchronized` ما بيضمنش ترتيب."},
+{l:"Lec 9",q:"`newFixedThreadPool(5)` receives 10 tasks, each sleeps 2 seconds. What happens?",o:["10 threads are created","5 tasks are rejected","5 tasks run and 5 wait in the queue, then threads are reused","All tasks run one after another"],a:2,x:"الـ pool فيه 5 بس. اللي يخلص ياخد مهمة من الـ queue. الكل يخلص في حوالي 4 ثواني."},
+{l:"Lec 9",q:"The number of tasks is unknown and the tasks are short. Which executor fits best?",o:["newSingleThreadExecutor()","newFixedThreadPool(1)","A new Thread per task","newCachedThreadPool()"],a:3,x:"الـ cached بيزود ويقلل الـ threads لوحده، وبيشيل اللي فضل فاضي أكتر من الـ keep-alive time."}
+];
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>');
+/* tabs */
+const tabs=["essay","how","mcq","sum"];
+function show(id,scroll){
+  if(!tabs.includes(id))id="essay";
+  tabs.forEach(t=>{$("#p-"+t).hidden=t!==id;const b=$("#t-"+t);b.setAttribute("aria-selected",t===id);b.tabIndex=t===id?0:-1});
+  if(scroll){const n=$(".tabs"),y=$("main").getBoundingClientRect().top+scrollY-n.offsetHeight;if(scrollY>y)scrollTo(0,y)}
+}
+tabs.forEach((t,i)=>{const b=$("#t-"+t);
+  b.onclick=()=>{try{history.replaceState(null,"","#"+t)}catch(e){}show(t,true)};
+  b.onkeydown=e=>{const d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(d){const n=$("#t-"+tabs[(i+d+4)%4]);n.focus();n.click()}}});
+addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1));
+/* theme */
+const th=$("#theme"),dark=()=>+getComputedStyle(document.body).backgroundColor.match(/\d+/)[0]<128;
+const tl=()=>{th.textContent=dark()?"الوضع النهاري":"الوضع الليلي"};
+th.onclick=()=>{const v=dark()?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("cs471-theme",v)}catch(e){}tl()};
+const tw=new MutationObserver(tl);tw.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",tl);tl();
+/* jump from a question to its solving steps */
+$$("[data-how]").forEach(b=>b.onclick=()=>{$("#t-how").click();$("#"+b.dataset.how).scrollIntoView()});
+/* open/close answers */
+$$('.links a').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.s).scrollIntoView()});
+const all=$("#openall");
+all.onclick=()=>{const o=$$("#p-essay details").some(d=>!d.open);$$("#p-essay details").forEach(d=>d.open=o);lab()};
+const lab=()=>all.textContent=$$("#p-essay details").some(d=>!d.open)?"افتح كل الإجابات":"اقفل كل الإجابات";
+$$("#p-essay details").forEach(d=>d.addEventListener("toggle",lab));
+/* copy */
+$$(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.parentNode.querySelector("pre").textContent);b.textContent="اتنسخ"}catch(e){b.textContent="ما اتنسخش"}setTimeout(()=>b.textContent="انسخ الكود",1500)});
+/* MCQ */
+const KEY="cs471-mcq";let ans={};
+try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+const list=$("#qs");
+function draw(){
+  list.innerHTML=Q.map((q,i)=>{const p=ans[i],d=p!=null;
+    return `<li class="mq${q.g?" linked":""}" id="mq${i}"><div dir="ltr" class="en"><p class="qt"><b>${i+1}.</b> ${md(q.q)}</p>${q.o.map((o,j)=>`<button class="op${d?(j===q.a?" ok":j===p?" no":""):""}" data-i="${i}" data-j="${j}"${d?" disabled":""}><i>${"ABCD"[j]}</i><span>${md(o)}</span></button>`).join("")}</div>${d?`<p class="why"><b>${p===q.a?"صح.":p<0?"الإجابة "+"ABCD"[q.a]+".":"غلط، الصح "+"ABCD"[q.a]+"."}</b> ${md(q.x)}</p>`:""}<small>${q.l}${q.g?" · أسئلة الـ hit المتسلسلة":""}</small></li>`}).join("");
+  const n=Object.keys(ans).length,r=Q.filter((q,i)=>ans[i]===q.a).length;
+  $("#score").textContent=n?`${r} صح من ${n} · فاضل ${Q.length-n}`:`${Q.length} سؤال، دوس على الإجابة تشوف التصحيح`;
+  $("#bar").style.width=n/Q.length*100+"%";
+}
+list.onclick=e=>{const b=e.target.closest(".op");if(!b||b.disabled)return;ans[b.dataset.i]=+b.dataset.j;save();draw()};
+$("#mreset").onclick=()=>{ans={};save();draw()};
+$("#mall").onclick=()=>{Q.forEach((q,i)=>{if(ans[i]==null)ans[i]=-1});save();draw()};
+draw();
+/* pipeline stepper: S[n] = register contents DURING cycle n; after n = S[n+1] */
+const IN=["add $4, $1, $3","sub $7, $4, $5","add $8, $6, $4","add $9, $4, $4","sw $10, 50($4)"],ST=["IF","ID","EX","MEM","WB"];
+const at=(c,s)=>{const i=c-1-s;return i>=0&&i<5?i:-1};
+const S={
+3:["I2","I1: Rs=1 Rt=3 Rd=4, A=101 B=103","empty","empty","104"],
+4:["I3","I2: Rs=4 Rt=5 Rd=7, A=104 (old) B=105","I1: Rd=4, ALU=204","empty","104"],
+5:["I4","I3: Rs=6 Rt=4 Rd=8, A=106 B=104 (old)","I2: Rd=7, ALU=99","I1: Rd=4, value 204","104"],
+6:["I5","I4: Rs=4 Rt=4 Rd=9, A=204 B=204","I3: Rd=8, ALU=310","I2: Rd=7, value 99","204"],
+7:["empty","I5: Rs=4 Rt=10, A=204 B=110","I4: Rd=9, ALU=408","I3: Rd=8, value 310","204"]};
+const F={3:["`$1`","`$3`","مفيش حد قدامه، يبقى **0**. خد 101 من الدرج.","مفيش حد قدامه، يبقى **0**. خد 103 من الدرج.","101 + 103 = 204"],
+4:["`$4`","`$5`","I1 مطلعه وهو في MEM، يبقى **2**. خد 204.","مفيش حد بيطلعه، يبقى **0**. خد 105 من الدرج.","204 − 105 = 99"],
+5:["`$6`","`$4`","مفيش حد بيطلعه، يبقى **0**. خد 106 من الدرج.","I1 مطلعه وهو في WB، يبقى **1**. خد 204.","106 + 204 = 310"],
+6:["`$4`","`$4`","I1 خلص وكتبه في الدرج خلاص، يبقى **0**. خد 204.","نفس الكلام، يبقى **0**. خد 204.","204 + 204 = 408"]};
+const mb=s=>md(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+let cc=4;
+function pipe(){
+  const f=F[cc],R=["IF/ID","ID/EX","EX/MEM","MEM/WB"],who=ST.map((s,k)=>[s,at(cc,k)]).filter(x=>x[1]>=0).map(([s,i])=>`<bdi dir="rtl">I${i+1} في ${s}</bdi>`).join("، "),e=at(cc,2);
+  $("#pipe").innerHTML=`<p><b>السؤال بيسأل على أنهي cycle؟</b></p><div class="btns" role="group" aria-label="cycle">${[3,4,5,6].map(c=>`<button data-c="${c}" aria-pressed="${c===cc}">CC${c}</button>`).join("")}</div>
+  <p class="s1"><b>1. حط صباعك على عمود ${cc} وانزل:</b> ${who}.</p>
+  <div class="scroll" dir="ltr"><table class="pt en"><thead><tr><th></th>${[1,2,3,4,5,6,7,8,9].map(c=>`<th class="${c===cc?"cur":c===cc+1?"nxt":""}">${c}</th>`).join("")}</tr></thead><tbody>${IN.map((t,i)=>`<tr><th>I${i+1}<span class="full">: ${t}</span></th>${[1,2,3,4,5,6,7,8,9].map(c=>`<td class="${c===cc?"cur":c===cc+1?"nxt":""}">${ST[c-1-i]||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <p><b>2. مين في EX؟</b> <bdi dir="rtl">I${e+1}</bdi>، وهو <code dir="ltr">${IN[e]}</code></p>
+  <p><b>3. الرقم الأول ${mb(f[0])}، يعني ForwardA:</b> <bdi dir="rtl">${mb(f[2])}</bdi><br><b>الرقم التاني ${mb(f[1])}، يعني ForwardB:</b> <bdi dir="rtl">${mb(f[3])}</bdi></p>
+  <p><b>4. الحسبة:</b> <code dir="ltr">${f[4]}</code></p>
+  <p><b>5. الصناديق.</b> قبل ما CC${cc} تخلص بص على عمود ${cc} (المتعلم عليه)، وبعد ما تخلص بص على عمود ${cc+1} (اللي بعده):</p>
+  <div dir="ltr" class="en"><table class="reg"><thead><tr><th>Register</th><th>Before finishing CC${cc}</th><th>After finishing CC${cc}</th></tr></thead><tbody>${[...R,"$4 in reg file"].map((r,k)=>`<tr><th>${r}</th><td>${S[cc][k]}</td><td>${S[cc+1][k]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("#pipe").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cc=+b.dataset.c;pipe();$(`#pipe [data-c="${cc}"]`).focus()}};pipe();
+/* MESI simulator */
+const V=["A","B","C"];
+function step(st,p,op,v){
+  const a=st[v].slice(),q=1-p,me=a[p],ot=a[q],hit=me!=="I";let n=(op==="read"?"Read ":"Write ")+(hit?"hit":"miss");
+  if(op==="read"){if(!hit){if(ot==="I")a[p]="E";else{if(ot==="M")n+=", P"+q+" writes back";a[p]=a[q]="S"}}}
+  else{if(!hit&&ot==="M")n+=", P"+q+" writes back";else if(ot!=="I")n+=", invalidate P"+q;a[p]="M";a[q]="I"}
+  return[{...st,[v]:a},n];
+}
+globalThis.mesiStep=step;
+const I0=()=>({A:["I","I"],B:["I","I"],C:["I","I"]});
+let log=[],sel={p:0,op:"read",v:"A"};
+const seg=(k,vals,f)=>`<div class="btns" role="group">${vals.map(x=>`<button data-k="${k}" data-x="${x}" aria-pressed="${String(sel[k])===String(x)}">${f?f(x):x}</button>`).join("")}</div>`;
+function mesi(){
+  let st=I0();const rows=log.map(([p,o,v],i)=>{const[s,n]=step(st,p,o,v);st=s;return`<tr><th>${i+1}. P${p} ${o} ${v}</th><td>${n}</td>${V.flatMap(x=>st[x].map(c=>`<td class="${c.toLowerCase()}${x===v?"":" dim"}">${c}</td>`)).join("")}</tr>`}).join("");
+  $("#mesi").innerHTML=`<div class="ctl" dir="ltr">${seg("p",[0,1],x=>"P"+x)}${seg("op",["read","write"])}${seg("v",V)}</div><div class="ctl"><button class="go" data-do="add">نفذ الخطوة</button><button data-do="undo"${log.length?"":" disabled"}>رجوع</button><button data-do="clr"${log.length?"":" disabled"}>من الأول</button></div>
+  <div class="scroll" dir="ltr"><table class="mt en"><thead><tr><th>Instruction</th><th>Event</th>${V.flatMap(v=>[0,1].map(p=>`<th>P${p}-${v}</th>`)).join("")}</tr></thead><tbody><tr><th>Initial</th><td></td>${"I".repeat(6).split("").map(c=>`<td class="i">${c}</td>`).join("")}</tr>${rows}</tbody></table></div>`;
+}
+$("#mesi").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.k){sel[d.k]=d.k==="p"?+d.x:d.x}else if(d.do==="add")log.push([sel.p,sel.op,sel.v]);else if(d.do==="undo")log.pop();else log=[];
+  mesi();const f=d.k?`[data-k="${d.k}"][data-x="${d.x}"]`:`[data-do="${d.do}"]`;const g=$("#mesi "+f);g&&!g.disabled&&g.focus()};
+log=[[0,"read","A"],[1,"read","A"]];mesi();
+/* header diagram */
+const map=$("#map");
+function lines(){
+  const w=map.clientWidth,n=8,L=w<560?34:200,c=(w-L-10)/n,h=w<560?40:44,top=34,st=["IF","ID","EX","MEM","WB"],col=["var(--r)","var(--b)","var(--y)","var(--g)"],
+  T=["add $4,$1,$3","sub $7,$4,$5","add $8,$6,$4","add $9,$4,$4"],X=k=>L+c*(k+.5),Y=k=>top+h*(k+.5);let s="";
+  map.setAttribute("height",top+h*4+8);
+  for(let k=0;k<n;k++)s+=`<text x="${X(k)}" y="16" text-anchor="middle" class="cc">${w<560?"":"CC"}${k+1}</text>`;
+  T.forEach((t,r)=>{s+=`<text x="0" y="${Y(r)+5}" class="nm">I${r+1}${w<560?"":"&#160; "+t}</text><line x1="${X(r)}" x2="${X(r+4)}" y1="${Y(r)}" y2="${Y(r)}" stroke="${col[r]}" stroke-width="12" stroke-linecap="round"/>`});
+  const link=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}V${y2-Math.abs(x2-x1)>y1?y2-Math.abs(x2-x1):y1}L${x2} ${y2}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=link(X(2)+c/2,Y(0),X(3),Y(1))+link(X(3)+c/2,Y(0),X(4),Y(2));
+  T.forEach((t,r)=>st.forEach((q,k)=>{const f=(r===1||r===2)&&k===2;s+=`<rect x="${X(r+k)-15}" y="${Y(r)-11}" width="30" height="22" rx="11" fill="${f?"var(--ink)":"var(--bg)"}" stroke="${f?"var(--ink)":col[r]}" stroke-width="2.5"/><text x="${X(r+k)}" y="${Y(r)+4}" text-anchor="middle" class="sg" fill="${f?"var(--bg)":"var(--ink)"}">${q}</text>`}));
+  s+=`<circle cx="${X(2)+c/2}" cy="${Y(0)}" r="4.5" fill="var(--ink)"/><circle cx="${X(3)+c/2}" cy="${Y(0)}" r="4.5" fill="var(--ink)"/>`;
+  map.innerHTML=s;
+}
+const ro=new ResizeObserver(lines);ro.observe(map);lines();
+}
+</script></body></html>
